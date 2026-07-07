@@ -1,0 +1,25 @@
+[project]
+name = "rag-svc"
+version = "0.2.0"
+description = "ST3 RAG Service — LiteParse + Titan embeddings + Qdrant + Claude Haiku 4.5 (spec: specs/component-architecture/rag/specs.md)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "qdrant-client>=1.12",
+  "boto3>=1.34",
+  "liteparse>=0.1",
+  "python-multipart>=0.0.9",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.27", "pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
