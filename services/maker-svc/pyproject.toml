@@ -1,0 +1,28 @@
+[project]
+name = "maker-svc"
+version = "0.1.0"
+description = "ST3 MAKER Execution Engine (maker-svc) — recursive Major->Medium->Mini->Nano venture decomposition via Strands subagents on Bedrock. Spec: specs/component-architecture/maker/specs.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "boto3>=1.34",
+  "strands-agents>=1.46",
+  "strands-agents-tools>=0.8",
+  "bedrock-agentcore>=0.1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "bedrock-agentcore-starter-toolkit>=0.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
