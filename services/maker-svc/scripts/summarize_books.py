@@ -1,0 +1,112 @@
+"""One-time: condense the two reference books into cached, agent-ready strategic summaries.
+
+Map-reduce over Bedrock (Claude Haiku 4.5 Converse): chunk each book, summarize each chunk
+for *venture-decomposition-relevant* signal (principles, frameworks, decision heuristics,
+milestone-shaped guidance), then reduce the partials into one tight brief per book.
+
+Output -> app/knowledge/{blockbusters,entrepreneurs_manual}.summary.md
+These are injected into the MAKER decomposer system prompts at request time, so keep them
+compact (~1.5-2.5k tokens each). Run: `uv run python scripts/summarize_books.py`
+"""
+
+from __future__ import annotations
+
+import pathlib
+import sys
+
+import boto3
+
+REGION = "us-east-1"
+MODEL = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+
+HERE = pathlib.Path(__file__).resolve().parent
+KNOWLEDGE = HERE.parent / "app" / "knowledge"
+
+BOOKS = [
+    {
+        "path": "/home/suman/x-combinator/theblockbusters.md",
+        "out": "blockbusters.summary.md",
+        "title": "Blockbusters — The Five Keys to Developing GREAT New Products (Gary Lynn)",
+        "lens": (
+            "This book is the DECISION GUARDRAIL for ST3. Extract the 5 Blockbuster practices/pillars, "
+            "the traits that separate blockbuster product launches from flops, the 'lickety-stick' rapid "
+            "innovation ideas, senior-management-engagement patterns, and any scoreable success criteria "
+            "that could gate a milestone."
+        ),
+    },
+    {
+        "path": "/home/suman/x-combinator/TheEntrepreneursManual.md",
+        "out": "entrepreneurs_manual.summary.md",
+        "title": "The Entrepreneur's Manual (Richard M. White) — Start-Ups, Spin-Offs, Innovative Management",
+        "lens": (
+            "This book supplies the OPERATING PLAYBOOK for decomposing a venture into executable work. "
+            "Extract the venture lifecycle phases, how to define objectives/milestones/tasks, planning & "
+            "decision heuristics, common start-up failure modes to guard against, and any step-by-step "
+            "frameworks that map to a Major->Medium->Mini->Nano milestone breakdown."
+        ),
+    },
+]
+
+CHUNK_CHARS = 45_000  # ~11k tokens/chunk, comfortably inside Haiku's window per map call
+
+
+def converse(client, system: str, user: str, max_tokens: int) -> str:
+    resp = client.converse(
+        modelId=MODEL,
+        system=[{"text": system}],
+        messages=[{"role": "user", "content": [{"text": user}]}],
+        inferenceConfig={"maxTokens": max_tokens, "temperature": 0.2},
+    )
+    return resp["output"]["message"]["content"][0]["text"]
+
+
+def chunk(text: str, size: int) -> list[str]:
+    return [text[i : i + size] for i in range(0, len(text), size)]
+
+
+def summarize_book(client, book: dict) -> str:
+    raw = pathlib.Path(book["path"]).read_text(encoding="utf-8", errors="ignore")
+    chunks = chunk(raw, CHUNK_CHARS)
+    print(f"[{book['out']}] {len(raw):,} chars -> {len(chunks)} chunks", file=sys.stderr)
+
+    map_sys = (
+        f"You are distilling '{book['title']}' for a venture-planning AI.\n{book['lens']}\n"
+        "Return only dense, concrete bullet points (frameworks, named principles, numbered steps, "
+        "heuristics, thresholds). No preamble, no filler, no restating the instructions."
+    )
+    partials: list[str] = []
+    for i, ch in enumerate(chunks, 1):
+        try:
+            partials.append(converse(client, map_sys, f"Book excerpt {i}/{len(chunks)}:\n\n{ch}", 900))
+            print(f"[{book['out']}] mapped chunk {i}/{len(chunks)}", file=sys.stderr)
+        except Exception as e:  # noqa: BLE001 — one bad chunk shouldn't sink the run
+            print(f"[{book['out']}] chunk {i} failed: {e}", file=sys.stderr)
+
+    reduce_sys = (
+        f"You are the editor producing the CANONICAL strategic brief of '{book['title']}' for an AI "
+        "that recursively decomposes a startup's plan into Major->Medium->Mini->Nano milestones.\n"
+        f"{book['lens']}\n"
+        "Merge the notes below into ONE tight markdown brief (<= 900 words). Structure:\n"
+        "## Core Thesis (2-3 sentences)\n## Key Frameworks & Principles (named, numbered where the book "
+        "numbers them)\n## Decision Heuristics & Thresholds\n## Milestone / Decomposition Guidance "
+        "(how this shapes breaking a venture into work)\n## Failure Modes to Guard Against\n"
+        "Be concrete and specific; drop redundancy. This brief is the ONLY thing the agents will see — "
+        "the full book is discarded."
+    )
+    joined = "\n\n".join(f"[notes {i}]\n{p}" for i, p in enumerate(partials, 1))
+    return converse(client, reduce_sys, f"Chunk notes to merge:\n\n{joined}", 1600)
+
+
+def main() -> None:
+    KNOWLEDGE.mkdir(parents=True, exist_ok=True)
+    client = boto3.client("bedrock-runtime", region_name=REGION)
+    for book in BOOKS:
+        brief = summarize_book(client, book)
+        out = KNOWLEDGE / book["out"]
+        header = f"<!-- Auto-generated by scripts/summarize_books.py from {book['path']}. Do not hand-edit. -->\n\n"
+        out.write_text(header + f"# {book['title']}\n\n" + brief.strip() + "\n", encoding="utf-8")
+        print(f"WROTE {out} ({len(brief):,} chars)", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
