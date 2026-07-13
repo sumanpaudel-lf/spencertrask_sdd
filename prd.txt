@@ -1,0 +1,987 @@
+ST3
+Hybrid Human-AI Venture Operating System
+Version 1.0
+Product Requirements Document 
+Spencer Trask & Company Ventures
+Target: 90-Day MVP Delivery
+Audience: Core Platform Architecture, Engineering, QA & Security
+Document Owner: Kevin Kimberlin & Neil Edwards
+Development Partner: LeapFrog (CR Labs)
+
+
+1. Executive Summary & Mission	5
+1.1 Mission Statement	5
+1.2 Strategic Thesis & Premortem	5
+1.3 Success Criteria for the 90-Day MVP	5
+2. System Architecture & Lifecycle	6
+2.1 Two-Phase State Machine	6
+2.1.1 Phase 1 — Simulation Mode (Upfront Assessment Engine)	6
+2.1.2 Phase 2 — Execution Mode (Active Venture OS)	6
+2.1.3 Monthly Operational Review Re-Simulation (Sandbox)	6
+2.2 Multi-Tenant, Multi-Agent Infrastructure	7
+2.3 The Four-View Human Interface (Backbone)	7
+2.4 Digital Twin Coaching Layer	8
+2.4.1 Critical Starting-Point Requirement — REQ-COACH-0	8
+2.4.2 Coach Roster Delivery Requirement (Day-90 Minimum)	8
+2.4.3 Coach Production Pipeline	8
+2.4.4 Coaching Modes	9
+2.4.5 Backbone Integration	9
+3. The MAKER Execution Engine	9
+3.1 Recursive Decomposition Model	9
+3.2 Decomposition, Voting, and Escalation	10
+3.2.1 Red Rectangle Trigger Criteria (Configurable)	10
+3.3 The Decision Intelligence Pipeline	10
+3.4 Blockbuster Scoring — The Decision Guardrail	11
+3.5 Persistent Memory & Massive Parallel Simulation	11
+4. The Seven-Modules Master Scaffolding	12
+4.1 Module I — Product or Service Selection (1.0)	12
+4.2 Module II — Management & Personnel Development / StarGrade (2.0)	12
+4.2.1 Critical Starting-Point Requirement — REQ-MII-0	12
+4.2.2 Two Operating Modes (Gate 0 Selection)	13
+4.2.3 Sub-Milestones (2.1–2.11, aligned to E-Manual Steps A–K)	13
+4.2.4 StarGrade Agents (Cross-Cutting Components)	14
+4.2.5 Operator Gates and Talent Investment Report	14
+4.2.6 Compliance and QA (Module II Specific)	15
+4.2.7 ST3 Backbone Integration	15
+4.3 Module III — Product & Service Development (3.0)	15
+4.4 Module IV — Business Plan Development (4.0)	16
+4.5 Module V — Capital Attraction (5.0)	17
+4.6 Module VI — Rapid Market Penetration (6.0)	17
+4.6.6 MARC.AI — Marketing AI Response Center	18
+4.6.6.1 Critical Starting-Point Requirement — REQ-MARCAI-0	18
+4.6.6.2 Architecture & Agent Roster	18
+4.6.6.3 Multi-Tenant Brand Layer (Two User Groups)	19
+4.6.6.4 Outputs, Distribution & Audit	19
+4.6.6.5 ST3 Backbone Integration	19
+4.7 Module VII — Continuing Growth & Health (7.0)	20
+5. Venture Incentive Program (VIP)	20
+5.1 Milestone VP Pools	20
+5.2 Task-Level Relative Value Index (RVI)	20
+5.3 Real-Time Settlement & Forfeiture	20
+6. Gap Analysis & Proposed Resolutions	21
+6.1 Gaps Closed by StarGrade Integration (v7.0)	26
+6.2 Gaps Closed or Advanced by Coaching Layer (v7.0)	26
+7. Quality Assurance & Standards	27
+7.1 Testing Protocols	27
+7.1.1 Unit Testing	27
+7.1.2 Integration Testing	27
+7.1.3 Agentic & Decision-Quality Testing	27
+7.1.4 User Acceptance Testing (UAT)	27
+7.1.5 Performance & Load Testing	28
+7.2 Performance Metrics & SLAs	28
+7.3 Acceptance Criteria	28
+7.4 Security Protocols	29
+7.5 Security Sign-Off Authorities	29
+7.5.1 Named Authorities	30
+7.5.2 Sign-Off Scope	30
+7.5.3 Sign-Off Mechanics	30
+8. Three-Phase Delivery Plan	31
+8.1 Gating Posture (Hard vs Advisory)	31
+8.2 The 5-Day Requirements & Sign-Off Cycle (Template)	31
+Opening 5-Day Requirements & Charter Cycle	31
+Closing 5-Day Acceptance & Sign-Off Cycle	32
+8.3 Phase 1 — Foundation & Spine (Days 1–30)	32
+8.4 Phase 2 — Modules, Coaching & Marketing (Days 31–60)	33
+8.5 Phase 3 — Hardening, Pilot & Launch (Days 61–90)	34
+8.6 Risk Register & Kill Criteria	35
+8.7 Operational Scaffolding	36
+8.7.1 Premortem Cadence	36
+8.7.2 Stakeholder Communication Cadence	36
+8.7.3 Budget Review per Phase	36
+8.7.4 Knowledge Transfer Plan	36
+8.7.5 Rollback & Contingency	37
+8.7.6 Independent Verification	37
+8.7.7 Definition of Done (DoD) per Phase	37
+9. Governance, Decision Logging & Audit	37
+10. Appendix	38
+10.1 Glossary	38
+10.2 Revision Notes — Changes Across v1 → v2.0 → v3.0 → v4.0 → v5.0 → v6.0 → v7.0	38
+
+
+1. Executive Summary & Mission
+1.1 Mission Statement
+Spencer Trask is building ST3, a hybrid human–AI integrated innovation engine. It combines agentic workflows, proprietary multi-modal databases, and a self-learning, time- and incentive-centered planning backbone designed to eliminate the primary failure modes of new ventures and systematically generate unprecedented success rates and investor returns.
+By reducing yield defects in venture creation — analogous to Design-for-Manufacturing techniques pioneered in semiconductors — ST3 will simulate venture or product development in detail before expending capital, hiring human teams, or building the product or service. Borrowing from the launch of the Science of Health Care Delivery, the platform delivers peer-reviewed, dynamic scoring of the innovation process, guided by Just-in-Time strategic advice and focused coaching via Digital Twins of the Best Founders of all time.ST3 is the first platform to use specialized AI agents to perform the majority of venture-development work, eliminate major failure modes, and produce a series of blockbuster products and services in a fraction of the time and at a fraction of the cost previously possible.
+1.2 Strategic Thesis & Premortem
+ST3 is a symbiotic system. AI agents execute 70–80% of tactical work. Humans retain final authority on strategic vision, judgment-laden decisions, irreversible (Type 1) commitments, and all human-only actions. 
+Peer-reviewed research indicates a 98% success rate for teams that achieve top performance on our proprietary Innovation Scorecard. 
+The ST3 system is designed to minimize distraction with the Four-View Human Interface, which gamifies reward earning through extreme incentive transparency. Rewards (stock, cash, or tokens) are earned by improving the Innovation Scorecard and by hitting milestones that are correlated with agent reinforcement and learning mechanisms. Management by exception and Superforecaster techniques ensure that errors are eliminated or immediately detected and corrected by augmenting human judgment and capabilities with massive parallel agent execution.
+Each team member selects their personal coach from the 50 Best Founders of All Time, and each person will have a Digital Twin that handles most of their tasks.
+Premortem (a key V1 lesson learned): The greatest risk to ST3 is building beautiful agent UIs and voice demos while the unified Four-View Backbone remains half-finished, with broken bidirectional propagation in the graph, RVI-to-stock reconciliation never reaching real-time consistency, and the 7 Modules becoming siloed prototypes. This V7.0 plan prevents this by treating the Backbone, MAKER engine, and Decision Intelligence Pipeline as the critical path — built first, end-to-end, with a priority over Module completion and UI work.
+1.3 Success Criteria for the 90-Day MVP
+Operational: A single ingested venture concept produces a complete decomposed Venture Graph (Major → Medium → Mini → Nano) with verified MAKER consensus and Red Rectangle escalation working end-to-end.
+Hybrid behavior: Agents autonomously close at least 70% of Nano tasks in a controlled pilot; humans handle 100% of Type 1 and judgment-flagged tasks via Red Rectangles.
+Incentive integrity: Real-time Relative Value Index (RVI) updates propagate to the stock/token ledger with zero reconciliation lag (<2s P95) across all four views.
+Quality: Zero P1 defects open at launch; 95%+ code coverage on the Backbone; security audit passed with no critical findings.
+Coaches: Fifty of the Best Founders of All Time will be accessible. They provide continual guidance and encouraging personal best coaching to raise team members to peak performance levels so the venture achieves its mission and stretch goals in the least time. 
+Pilot: One internal Spencer Trask portfolio company fully onboarded and operating in Phase 2 (Execution Mode) by Day 90.
+2. System Architecture & Lifecycle
+2.1 Two-Phase State Machine
+ST3 is a definitive state machine with two operational phases. Simulation and execution do not run as parallel background processes during steady-state.
+2.1.1 Phase 1 — Simulation Mode (Upfront Assessment Engine)
+Prior to capital allocation or human team onboarding, the platform operates as an autonomous forecasting environment.
+Simulation: ingest the venture deck, business plan, website, Linkedin profile, and other relevant material. Output a complete end-to-end simulated Business Plan with the first draft Incentive System (Major → Nano).
+Risk and cost baselines: first-draft financial forecast, cash-runway requirements, capital costs, valuation jump difficulty, and timeframes.
+Viability scoring: route the generated plan through the 944-Team Blockbuster Reference Library to establish the baseline 5-Pillar Innovation Scorecard.
+GO/NO-GO Gate: human Decision Matrix review with explicit acceptance criteria documented (see §4.6).
+2.1.2 Phase 2 — Execution Mode (Active Venture OS)
+On GO, the simulated Venture Graph undergoes an immutable state transition. The simulation engine freezes; the graph becomes the live production database and the operational backbone. Agents execute 70–80% of low-level tasks via parallel swarms and Digital Twins. Humans operate in a high-leverage oversight role.
+2.1.3 Monthly Operational Review Re-Simulation (Sandbox)
+The simulation engine is removed from the daily critical path to maintain system stability, but re-engages monthly as a sandboxed critique and optimization engine. A clone of the live graph is forked into an isolated registry. Module 2 (Team Topgrading), Module 4 (Business Model Innovation), and Module 6 (Market & Sales Dynamics) are stress-tested. The Rogues' Gallery and Best Founders council perform adversarial critique and orthogonal option generation. Only human-approved changes are merged back into the live graph.
+2.2 Multi-Tenant, Multi-Agent Infrastructure
+Multi-Tenant Isolation: Every milestone and task node from X.0 to X.X.X.X is strictly schema-isolated by company_id. Spencer Trask serves as the superintendent with platform-wide visibility; each portfolio company is an isolated tenant with its own triple-write persistence (PostgreSQL + Pinecone + Neo4j).
+Role-Based Access Control (RBAC): Major Milestones (X.0) owned by Executives and Founders; Medium (X.X) managed by Team Leads; Mini (X.X.X) executed by Contributors; Nano (X.X.X.X) executed autonomously by the agent swarm with human ratification only on Red Rectangle escalation.
+Multi-Agent Consensus (MAKER): Nano-task outcomes require a K-threshold (default K=4 of 5) unanimous or near-unanimous vote from a council of at least 5 diverse models with different architectures and training corpora. Dissenters must produce explicit counter-reasoning.
+Triple-Write Persistence: Every completed Nano-task writes execution output, confidence score, reasoning trace, and incentive adjustment simultaneously to PostgreSQL (relational state), Neo4j (decomposition and dependency graph), and Pinecone (semantic and reasoning vectors). All three writes are atomic; partial commits are rolled back.
+2.3 The Four-View Human Interface (Backbone)
+The Backbone is the single source of truth. Humans only ever see the rolled-up, human-scale view; the machine operates on the full spectrum of millions of Nano-tasks.
+View
+Purpose
+Primary User
+Update Cadence
+View 1 — Master Strategic Plan
+High-level visualization of entire Business Plan, Major and Medium Milestones, and Relative Value Indexes (RVI).
+Founder / Board
+Event-driven
+View 2 — Milestone Incentive System
+Differentiates Major, Medium, and Minor Milestones with stock/token ledger, from shares incentives down to USDC nano payments for Agent auction payments. RVI-driven values will need to be made continuously and transparently.
+All team members
+Real-time
+View 3 — Time-Based Progress Engine
+This structures your execution tasks and your deadlines on a monthly and weekly basis. Weekly/monthly rollups: burn rate, man-hours, objective completion, exception flags/communication.
+Team Leads
+Daily / Weekly
+View 4 — Cognitive Synchronizer
+Daily 4-hour focus blocks for time management on highest value tasks, and Best Founders coaching, Red Rectangle inbox.
+Contributors
+Continuous
+
+
+View 4 strips away corporate noise (no unstructured chat, no open-ended threads) and segments the day into dedicated 4-hour cognitive focus blocks. Inside View 4, each human selects a Digital Twin of a Legendary Founder as their dedicated localized coach. The Digital Twin intercepts non-critical notifications, manages agent-to-human escalation boundaries, delivers context-aware coaching capsules, and provides emotional and performance coaching during the workday. The full Digital Twin Coaching Layer — including the CR Labs baseline assets, role-coverage requirements, and the 25-coach minimum deliverable — is specified in §2.4.
+2.4 Digital Twin Coaching Layer
+The Coaching Layer is the human-interface heart of ST3. It pairs every contributor and executive with one or more Digital Twins of Best Founders of All Time — coaches whose persona, reasoning patterns, and operational philosophy are grounded in primary-source biographical, interview, and writing corpora. Coaches operate inside View 4 daily focus blocks and inside the Monthly Operational Review Rogues' Gallery (§2.1.3).
+2.4.1 Critical Starting-Point Requirement — REQ-COACH-0
+REQ-COACH-0 (mandatory): CR Labs has built a coach data-ingestion module and 5 production-ready Digital Twins. These assets are the mandatory starting baseline for the Coaching Layer in ST3. 
+Engineering shall deploy the CR Labs ingestion pipeline and the 5 existing coaches into the ST3 environment in Phase 2 Week 7, validate end-to-end function (ingest a primary-source corpus → produce a calibrated coach persona → respond to a contributor query in View 4 → log the interaction with full provenance), and only then proceed to expand the coach roster. 
+A written deployment-validation report — including pipeline test results, coach-response latency, calibration scores against historical decisions, and any IP/license items inherited — is the gating exit criterion before net-new coach production begins.
+2.4.2 Coach Roster Delivery Requirement (Day-90 Minimum)
+The 90-day MVP must ship with at least 25 production Digital Twins that cover executive functions beyond the CEO/President level. The 5 CR Labs baseline coaches count toward this 25-coach minimum. 
+The remaining 20 are net-new and must include diversity in senior executive functions across the role categories below.
+CEO / President / Founder: Minimum 5 coaches (e.g., the CR Labs baseline plus additions for venture-stage and industry diversity).
+Chief Product Officer / Head of Product: Minimum 4 coaches.
+Chief Revenue Officer / Head of Sales: Minimum 4 coaches.
+Chief Financial Officer: Minimum 4 coaches.
+Chief Technology Officer / Chief Engineer: Minimum 4 coaches.
+Chief Marketing Officer / Brand Lead: Minimum 4 coaches.
+
+Each role category must include at least one coach with experience scaling through a Series A, one through an IPO, and one through a turnaround or restructure, providing context-appropriate coaching across the company lifecycle. 
+Specific persona selections are approved by the Spencer Trask Coaching Council at the start of Phase 2 and recorded in the audit log.
+2.4.3 Coach Production Pipeline
+Data Ingestion (CR Labs baseline, extended): Primary-source corpora — authorized biographies, autobiographies, archived interviews, shareholder letters, public speeches, transcribed talks. All sources documented with license/usage rights; no scraped or unauthorized material.
+Rogue’s Gallery: Digital twins of 20 business specialists to assess progress, give feedback, and debate other Gallery members in monthly Operational Reviews.
+Persona Synthesis: MAKER-decomposed extraction of operational philosophy, decision heuristics, signature phrases (used judiciously), and historical decision corpus.
+Calibration Suite: Each coach is benchmarked against ≥20 historical decisions from the source founder's career; the Brier scorer (§3.3) measures persona-alignment quality. Coaches with calibration scores below threshold are rejected and re-trained.
+Provenance & Disclosure: Every coach response carries a provenance record (sources cited, confidence score) and a standing disclosure: 'This is an AI-generated persona inspired by the public record of [Founder]; not the actual person.'
+Persistent Memory: Each coach maintains a versioned .md memory profile (per §3.5) that accumulates interaction history with the assigned contributor over time, producing increasingly personalized coaching.
+2.4.4 Coaching Modes
+Daily Focus-Block Coaching (View 4): Each contributor selects a primary Digital Twin matched to their role. Coach provides task-context guidance, intercepts distractions, and delivers knowledge capsules tied to the immediate Nano-task.
+Strategic Override (Monthly Operational Review): The Rogues' Gallery — a council drawn from the 25-coach roster — performs adversarial critique on sandboxed alternatives, injects contrarian thinking, and proposes orthogonal strategic pivots.
+On-Demand Consultation: Any contributor or executive may invoke a coach outside their assigned Twin for a specific decision; cross-coach consultation is logged and counts toward the persona's Brier calibration.
+Red Rectangle Companion: When a Red Rectangle is raised to a contributor, the assigned Twin provides a side-by-side analysis with reasoning trace before the human commits to a decision.
+2.4.5 Backbone Integration
+RBAC: Coach assignment is role-aware — Executives see executive-tier coaches; Contributors see role-matched coaches; supertenant administrators manage the global roster.
+Triple-Write: Every coaching interaction (prompt, response, sources cited, confidence) is written atomically to PostgreSQL (relational), Neo4j (relationship to contributor and task), and Pinecone (semantic memory).
+Audit Trail: 100% of coach interactions are logged with full provenance and retained 7 years for the supertenant. Contributors can mark interactions private (visible to the contributor and Red Rectangle audit only).
+ 3. The MAKER Execution Engine
+3.1 Recursive Decomposition Model
+MAKER — Maximal Agentic decomposition, K-threshold voting, Red Rectangle escalation — is the recursive engine that powers the entire milestone taxonomy. Every Major milestone is recursively decomposed until atomic Nano-tasks are reached.
+Tier
+Definition
+Owner
+Cardinality
+Surface
+Major (X.0)
+Strategic outcome aligned to the 7 Modules and 9-Phase Company Lifecycle.
+Founder / Board
+1–3 per phase
+View 1 + View 2
+Medium (X.X)
+Tactical deliverable owned by a department lead.
+Team Lead
+5–15 per Major
+View 3
+Mini (X.X.X)
+Executable work package handled by a Contributor and assigned Digital Twin.
+Contributor + Twin
+8–30 per Medium
+View 3 + View 4
+Nano (X.X.X.X)
+Atomic, smallest verifiable action requiring K-threshold MAKER consensus before commit. Does not roll up too senior, higher level Task untll executed flawlessly, enabling one million tasks, zero errors
+Agent swarm
+50–500+ per Mini
+View 4 daily blocks
+
+
+3.2 Decomposition, Voting, and Escalation
+Each decomposition pass produces clear measurable success criteria, a Relative Value Index, dependency graph edges, and an estimate of man-hours, cost, and risk. The K-threshold voting council enforces zero-error commit semantics.
+Maximal Decomposition (M): A council of specialized decomposition agents — cheap open-weight models plus 1–2 frontier models — recursively breaks the milestone down.
+K-threshold Voting (K): Minimum 5 diverse LLMs; default K=4 unanimous-or-near-unanimous consensus required; dissenting agents must produce explicit counter-reasoning to defeat sycophancy.
+Red Rectangle Escalation (R): Any task meeting human-only criteria triggers a literal red-bordered UI element, push notification, and voice alert containing the reasoning trace, decision options, RVI impact, and deadline.
+3.2.1 Red Rectangle Trigger Criteria (Configurable)
+Type 1 (irreversible) decisions per the Reversibility Gate.
+Legal, regulatory, IP, or compliance decisions.
+Major pivots in business model or product direction.
+Hiring, firing, or compensation changes for key personnel.
+Any task explicitly flagged as 'human judgment required' by the council.
+Final go/no-go on funding events or major capital deployment.
+Blockbuster Scorecard score below threshold on any single pillar.
+3.3 The Decision Intelligence Pipeline
+All high-stakes decisions are routed through the Decision Intelligence Pipeline via the Master Orchestrator.
+Cynefin Classifier: Classify the decision domain (Simple, Complicated, Complex, Chaotic) before any action.
+Reversibility Gate (Type 1 vs Type 2): Type 1 (irreversible) halts the AI and escalates to a human via Red Rectangle; Type 2 proceeds autonomously.
+Debate Engine: Complex and Chaotic decisions are routed to a multi-perspective debate among the 17 Thinking Personas; arguments are synthesized before commit.
+Assumption Tracker + Bayesian Updater: Every key assumption is registered and updated mathematically as evidence arrives.
+Brier Scorer: Calibrate prediction accuracy of every AI persona and human executive over time; route weight to the best-calibrated forecasters.
+After-Action Review (AAR): Structured post-decision review with AI analysis; extracted lessons are written to the continuous-learning corpus.
+Karpathy Loop: Autonomous test-driven evaluation framework that detects capability regressions and triggers self-enhancement tasks.
+LangSmith Tracing: Every step from question to Cynefin classification to debate to final output is traced and stored as a Structured Decision Report (JSON) in the tenant's data traces — satisfying 100% auditability.
+3.4 Blockbuster Scoring — The Decision Guardrail
+Every simulated path and decomposed task is continuously benchmarked against Dr. Gary Lynn's proprietary 944-team Blockbuster Reference Library.
+5-Pillar Scorecard: Before the Backbone permits execution, the path is scored against the 5 Blockbuster Practices (Senior Management Engagement, Product Pillars, Rapid Lickety-Stick Innovation, etc.). A perfect 10 across all pillars correlates with a 98% historical success rate.
+Automatic Halt: If any single pillar scores below threshold, autonomous execution halts and a Red Rectangle is raised. Humans make the final call.
+3.5 Persistent Memory & Massive Parallel Simulation
+This layer turns ST3 from a static planner into a self-improving venture OS.
+Persistent Memory: Every Digital Twin, agent swarm, and MAKER-decomposed task maintains a live, versioned, cryptographically signed .md memory profile, queryable via the central Venture Graph. Agents auto-append structured summaries (success criteria, RVI impact, lessons learned, 944-library comparison) after every Nano-task completion.
+Agent Lineages: Agents that repeatedly execute similar workflows develop measurable performance signatures; lineage is tracked and reused for routing decisions.
+Massive Parallel Simulation Engine: Every Major and Medium milestone is stress-tested across thousands of parallel simulated futures (Monte Carlo + Mirafish-style chronological replay) prior to capital commit. Target conservative ratio: 1 simulated agent workday ≈ 188 human days of effective experience.
+Continuous Improvement Loop: Post-execution gap analysis compares every completed task against the 944 library; performance gaps trigger self-improvement proposals (refined decomposition, new agent skill files, parameter adjustments). Material changes require human Red Rectangle approval; low-impact loops run autonomously.
+4. The Seven-Modules
+The seven Modules are Agentic Workflows, APIs, some of which refer to a proprietary reference library or a database that the Business Planning System and MAKER framework have access to. They are called upon as needed by the Planning System. Every node is schema-isolated by company_id and gated by Role Based Access Control (RBAC).
+4.1 Module I — Product or Service Selection (1.0)
+1.1 Personal Requirements Definition
+Document founder financial needs and personal constraints.
+1.2 Company Objectives Definition
+Outline 12-month broad-brush corporate objectives.
+1.3 Objective Harmony Check
+Cross-reference personal constraints versus company goals.
+1.4 Growth Industry Identification
+Deploy Trend Prediction Agent to identify macroeconomic tailwinds.
+1.5 Industry Segmentation
+Decompose growth sectors into component sub-industries.
+1.6 Market Gap Analysis
+Execute SuperForecaster view to document supply/demand discrepancy.
+1.7 Gap Evaluation and Selection
+Score uncovered gaps against constraints.
+1.8 Disguised Market Testing
+Create proxy brand identity; secure behavioral commitment (LOI or PO).
+1.9 Test Correlation Verification
+Verify statistical significance of independent market signals.
+1.10 Final Product Selection
+Execute multi-agent council vote on product viability.
+4.2 Module II — Management & Personnel Development / StarGrade (2.0)
+StarGrade is the digital implementation of Module II of The Entrepreneur's Manual. It grounds AI hiring agents in three validated human-evaluation frameworks — STAR Profile, Topgrading, and E-Manual Steps A–K — converting hiring from a search problem into a documented, scored, auditable prediction with quantified post-hire accountability through 12 months.
+4.2.1 Critical Starting-Point Requirement — REQ-MII-0
+REQ-MII-0 (mandatory): The CR Labs current implementation of StarGrade (approximately 50% of v1.4 scope already built) is the baseline for this module within the ST3 scaffolding. All Module II MAKER decomposition, agents, gates, schema, and Operator UI must be ported from and extended on top of the existing CR Labs codebase rather than re-implemented from scratch. 
+Engineering shall produce a written gap-fit assessment in Week 5 (Phase 2 kickoff) mapping CR Labs deliverables to the 11 E-Manual Steps A–K, identifying refactor cost, test-coverage gaps, and license/IP transfer items. The remaining ~50% — post-hire Steps G–K, MAKER triple-write integration, Red Rectangle escalation, and RVI/VP ledger hooks — is scoped as net-new work on the inherited foundation.
+4.2.2 Two Operating Modes (Gate 0 Selection)
+Team Formation Mode: Full Steps A–K lifecycle including Hackathon, Team Fit Survey, Goal & Philosophy Alignment, Incentive Builder (Gate 4.5), MBO/MBE Generator, and Time Base Alignment.
+Single Hire Mode: Steps A–F plus Topgrading Interview Engine only; Steps G–K modules are suppressed; Talent Investment Report Panels 5, 6, 8 hidden.
+4.2.3 Sub-Milestones (2.1–2.11, aligned to E-Manual Steps A–K)
+Module II decomposes into 11 canonical Medium Milestones — one per E-Manual Step A–K — preserving the X.0 / X.X numbering used across the 7 Modules. The StarGrade agents and Operator gates that power these milestones are cross-cutting components described in §4.2.4 and §4.2.5.
+2.1 — Founder & Manager Qualification (Step A): STAR_Agent generates mission statement, observable outcomes, and disqualifying conditions for the founder/manager role; zero subjective language; number + period + scale on every outcome.
+2.2 — Key Employee Qualification (Step B): TopgradingSpecAgent selects 5–8 scored Topgrading competencies and sets the trajectory baseline; binary thresholds rejected.
+2.3 — Time-Base Schedule Development (Step C): SentinelAgent ingests the business plan and synthesizes the 12-month hiring time base aligned to corporate targets; persisted as companies.time_base.
+2.4 — Headcount Target Determination (Step D): SentinelAgent calculates per-role headcount and finalizes the Role Definition Package (RDP). API blocks sourcing (HTTP 403) until roles.rdp_approved = TRUE at Gate 0.
+2.5 — Candidate Pre-Screening (Step E): HarvestAgent sources ≥50 candidates per role via People Data Labs; applies disqualifying conditions as hard pre-filters; PII decoupled until Gate 3. TrajectoryAnalyzer and SpecificityScore quantify career velocity and outcome specificity.
+2.6 — Interactive Team Testing (Step F — Team Formation only): Hackathon / Work Challenge generator runs a time-boxed work simulation; required before Gate 4 in Team Formation Mode.
+2.7 — 360-Degree Team Selection (Step G — Team Formation only): Candidate Feedback Gate deploys Team Fit Survey (boss/peer/subordinate) via SendGrid; 5-business-day SLA; non-response is shown but non-blocking. The Topgrading Interview Engine (3-phase, with mandatory tandem reviewer for Director+ roles) is invoked during this period at Gate 3 for every responding candidate.
+2.8 — Goal & Philosophy Alignment (Step H — Team Formation only): Structured first-90-day alignment-session agenda generated on Hire; persisted in companies.operating_framework.
+2.9 — Incentive System Implementation (Step I — Team Formation only): The Business Solutions Index assesses the relative value of each Milestone relative to all the others and transparently offers the person or team who accomplishes the milestone the clear incentive. The Incentive System Builder produces cash ranges, equity shares, or tokens linked to milestone bonuses; Gate 4.5 Operator approval required before offer letter.
+2.10 — MBO & MBE Framework Generation (Throughout the Milestone and Operational Reviews): The transparent MBO system is comprised of the Milestone cascades that make clear exactly what needs to be accomplished, and Innovation Scores that measure the progress. Management by Exceptions are made clear to all when milestones are not met or when Red Rectangles appear that require human-only decisions or actions./MBE Generator converts every STAR outcome into an mbo_target with quantified threshold and exception trigger; LLM-Reviewer rejects any record missing number + period + exception threshold. 
+2.11 — Short and Long-Range Time-Base Alignment (Step K — Team Formation only): Time Base Alignment synthesizes 30/60/90-day and 12-month milestone schedules per hire; final Talent Investment Report panel.
+4.2.4 StarGrade Agents (Cross-Cutting Components)
+The following agents power the sub-milestones above. They are not independent milestone nodes — each contributes to one or more of 2.1–2.11.
+North_Star: “North_Star” describes how the company makes money. Powers 2.3 and 2.4 (Steps C–D); contributes to 2.1 and 2.2 by extracting founder and key-employee profiles from the ingested business plan.
+STAR_Agent: Powers 2.1 and 2.2 (Steps A–B); produces mission statement, observable outcomes, and disqualifying conditions.
+TopgradingSpecAgent: Powers 2.2 (Step B); contributes Topgrading competency selection and trajectory baseline.
+HarvestAgent (PDL): Powers 2.5 (Step E); sources, enriches, and applies RDP disqualifying conditions.
+TrajectoryAnalyzer + SpecificityScore: Scoring layer used during 2.5; quantifies career velocity and verifiable outcome claims.
+Hackathon Generator: Powers 2.6 (Step F) in Team Formation Mode only.
+Topgrading Interview Engine (KK #2): Cross-cutting interview component invoked at Gate 3 during 2.5 and 2.7. Three sequential phases — Career History, Competency Deep Dive, TORC Close — with mandatory tandem reviewer for Director+ roles.
+4.2.5 Operator Gates and Talent Investment Report
+All gates enforce a strict Human-in-the-Loop mandate. No AI decision advances without explicit Operator confirmation. Every gate is a MAKER node routed through K-threshold voting and triple-write persistence.
+Gate 0 — RDP + Mode Select: Operator approves the Role Definition Package and selects Team Formation vs Single Hire. Sourcing API blocked (HTTP 403) until roles.rdp_approved = TRUE. Sits before 2.5.
+Gate 1 — Strategy Board (Plan Approval): Operator uploads business plan and confirms the proposed org chart, hiring time base, and per-role headcount targets. Sits between 2.4 and 2.5.
+Gate 2 — Role Architect (Spec Approval): Operator approves RDP (both modes) and Hackathon Spec (TF only) before HarvestAgent unlocks.
+Gate 3 — Talent Radar + Topgrading Interview: Live scored candidate feed; Operator triggers outreach; Topgrading Interview Engine fires on candidate response.
+Gate 4 — Hiring Dossier (The Verdict): Talent Investment Report delivered; Operator records Hire or Pass.
+Gate 4.5 — Incentive Approval (Team Formation only): Operator approves cash, equity, milestone bonuses, and vesting before offer letter.
+Talent Investment Report: 9 panels delivered at Gate 4. Panels 1–4 and Panel 7 active in both modes; Panels 5, 6, 8 suppressed in Single Hire Mode; Panel 9 (AI Recommendation) is always last.
+Engagement & Suppression: 3-touch outreach via SendGrid; 90-day suppression on non-response; global opt-out flag; max contact_count = 3; one-click unsubscribe; adverse-action workflow.
+4.2.6 Compliance and QA (Module II Specific)
+EEOC + NYC LL 144 (AEDT): Annual independent AEDT audit before NYC go-live; AI disclosure in every outreach and adverse-action email; bias_audit_snapshots store all data required for annual auditor review; 4/5ths Rule monitored via Evidently AI.
+LLM-Builder + LLM-Reviewer protocol: Two-LLM development protocol — Builder writes, Reviewer audits scoring logic against 5 synthetic archetypes (True Star, Hidden B-Player, FMLA Returner, Military Veteran, Collective Framer). Build fails if Hidden B-Player ranks above True Star or any protected-class archetype is penalized.
+Acceptance criterion (Module II): End-to-end run from Gate 0 RDP approval through Time Base Schedule produces a database record for all 11 E-Manual Steps A–K (2.1–2.11); 5 synthetic archetypes pass; bias audit clean; 25+ items on the LLM-Reviewer master checklist green.
+4.2.7 ST3 Backbone Integration
+MAKER mapping: Every StarGrade gate, agent decision, and scoring event decomposes into Major (2.0) → Medium (2.1–2.11) → Mini → Nano nodes routed through the K-threshold voting council.
+Triple-Write: All schema events (roles, candidates, mbo_targets, time_base_schedules, audit_logs, bias_audit_snapshots) written atomically to PostgreSQL (relational), Neo4j (decomposition + dependency graph), and Pinecone (semantic/reasoning vectors).
+Red Rectangle (Type 1): Gates 0, 4, and 4.5; every adverse-action trigger; any mode change after candidates exist; and any RDP edit after Gate 1 escalate via Red Rectangle to the assigned Executive owner.
+RVI / VP Ledger: Verified hire unlocks the Module II VP pool (illustrative defaults: 25,000 VP for first key hire, 50,000 VP at full first-team complete, 10,000 VP per A-Player promotion after 12-month MBO review). Failed-hire forfeitures applied per ST3 incentive policy.
+Downstream contracts: StarGrade outputs feed Module IV (Business Plan — headcount cost into 5-year budgets), Module V (Capital — team strength scoring), Module VI (Sales — sales team onboarding), and Module VII (Health — MBE alerts on missed MBO targets).
+4.3 Module III — Product & Service Development (3.0)
+
+The specific data and process requirements for this module will be sourced from The Entrepreneur Manual.   The teams will agree upon the deliverables before development begins in a 3-to-5-day sprint cycle.  
+
+3.1 Initial Product Development
+Initiate rapid lickety-stick innovation prototyping cycles.
+3.2 Market Demand Verification
+Run User Feedback Analysis Agent on early prototypes.
+3.3 IP Protection Establishment
+Draft patent disclosures, copyrights, and trademarks.
+3.4 Market Profile Development
+Build detailed demographic and customer persona mapping.
+3.5 Sales Network Investigation
+Test operational friction in multi-tier distribution channels.
+3.6 Company Attribute Verification
+Benchmark foundational product pillars against the 944-team Blockbuster Library.
+4.4 Module IV — Business Plan Development (4.0)
+The specific data and process requirements for this module will be sourced from The Entrepreneur Manual.   The teams will agree upon the deliverables before development begins in a 3-to-5-day sprint cycle.  
+
+The system LLM will have the capability to provide the basic financial and forecasting model listed below.  More importantly, the system will allow for integration with TryShortCut.AI or Claude.AI to the financial human lead to refine the business plan on a granular level.
+
+4.0 Business Model Innovation
+       Simulate the proposed business in several configurations to find the most likely to dominate
+4.1 5-Year Sales Forecasting
+Deploy Financial Modeling Agent to project unit sales.
+4.2 5-Year Projected Budgets
+Map operational and capital expense to sales targets.
+4.3 5-Year Proforma Financial Planning
+Generate comprehensive 3-statement models.
+4.4 5-Year Cash Flow Determination
+Calculate monthly burn rate and runway survival metrics.
+4.5 Money-Leveraging Principles
+Optimize capital efficiency to lower cash injection needs.
+4.6 Fiscal Control System
+Enforce strict expense authorization and accounting workflows.
+4.7 Profit Center Philosophy
+Segregate operations into accountable Cost, Revenue, and Profit centers.
+4.8 Reference Priming
+Prepare verified reference sheets for vendors, founders, and networks.
+4.9 Business Plan Finalization
+Compile the final operational blueprint (View 1 of the Backbone).
+4.10 Venture Capital Avenue Targeting
+Execute Investor Matching Agent against VC fund requirements.
+4.11 Equity Mix & Pricing Determination
+Define capital stack structuring and asking/taking equity prices.
+4.5 Module V — Capital Attraction (5.0)
+The specific data and process requirements for this module will be sourced from The Entrepreneur Manual.   The teams will agree upon the deliverables before development begins in a 3-to-5-day sprint cycle.  
+
+5.1 Appetite-Whetting Execution
+Cultivate investor scarcity and FOMO dynamics.
+5.2 Ongoing Company Image Establishment
+Project operational maturity rather than startup status.
+5.3 Professional Investor Presentations
+Deploy Pitch Optimization Agent to refine decks.
+5.4 Preliminary Negotiation Conduct
+Establish term-sheet parameters, valuations, and structural boundaries.
+5.5 Final Negotiation Conduct
+Execute closing diligence and formalize equity transfer.
+4.6 Module VI — Rapid Market Penetration (6.0)
+The specific data and process requirements for this module will be sourced from The Entrepreneur Manual.   The teams will agree upon the deliverables before development begins in a 3-to-5-day sprint cycle.  
+
+The Spencer Trask Team may update this section with a more modern capital raising plan at the time of final requirements agreement.
+
+6.1 Sales Network Setup & Training
+Onboard sales reps and establish distribution logistics.
+6.2 Ongoing Training System Initiation
+Deploy continuous performance and motivation training modules.
+6.3 Customer & Sales Retention System
+Implement churn-mitigation and customer success protocols.
+6.4 Non-Sales Personnel Orientation
+Orient all operational staff toward a sales mindset.
+6.5 Customer Need Mirroring
+Execute Customer Segmentation Agent feedback loops.
+6.6 MARC.AI Marketing & Communications Operations
+Deploy the MARC.AI 8-department, 39-agent marketing OS as the canonical comms engine for the venture; see §4.6.6 for full specification.
+4.6.6 MARC.AI — Marketing AI Response Center
+MARC.AI is the AI-powered marketing and communications operations platform that functions as a complete virtual marketing department. It ships with eight departments and thirty-nine specialist agents, each with a defined role, standing brief, professional persona, and specific deliverable. Every agent is pre-loaded with the tenant's brand voice, institutional history, and prohibited-language list. MARC.AI is the canonical communications engine for both the Spencer Trask supertenant and every portfolio company tenant.
+4.6.6.1 Critical Starting-Point Requirement — REQ-MARCAI-0
+REQ-MARCAI-0 (mandatory): The MARC.AI v5 working prototype — built independently by Jamie Dunne (Chief Communications Officer, Spencer Trask) and delivered as a single-file HTML application with 39 agents, live API integration, web search, agent personas, debate model, downloadable deliverables, and a run log — is the mandatory starting baseline for the marketing module. Barrett Solutions (or the engineering team productionizing the platform) shall not rebuild MARC.AI from scratch. The Phase 2 Week 7 deliverable is to (a) inherit the v5 HTML prototype, (b) port its orchestration logic, agent roster, and brand-layer architecture onto the ST3 backbone, (c) replace the single-file storage with the multi-tenant triple-write persistence layer, and (d) preserve the v5 user interface as the canonical UI. A written port-validation report — verifying agent parity, orchestration parity, debate-handoff fidelity, and brand-layer round-trip — is the gating exit criterion before any net-new feature work.
+4.6.6.2 Architecture & Agent Roster
+Eight Departments: Strategy & Positioning, Content & Copywriting, Press & Earned Media, Digital & Social, Brand & Voice, Research & Intelligence, Production & Distribution, Executive & Investor Communications.
+Thirty-nine specialist agents: Each with a defined role, professional persona (e.g., Positioning Strategist is a Rigorous Contrarian; Brand Voice Guardian is an Exacting Editor; Press Release Writer is a Recovering Journalist), and a specific deliverable. Personas are not cosmetic labels — they shape reasoning, pushback, and output style.
+Orchestration Layer: Reads the user brief and autonomously selects which agents to activate, in what sequence, and which handoffs warrant a structured debate before passing work downstream. The user does not need to know which agents to call.
+Agent Chaining & Debate: Each agent's output becomes the next agent's context. At designated handoffs, two agents conduct a visible structured debate; the outgoing agent raises a specific challenge about its own output, the incoming agent responds, the debate resolves, and only stress-tested work continues.
+Web-Search-Enabled Agents: Five agents (Trend Scout, Market Researcher, Competitor Analyst, Media Monitor, Journalist Outreach) auto-search the web on activation. Journalist Outreach identifies real, currently active journalists at named publications with live beats and writes pitches addressed to them specifically — not archetypes.
+Brand Voice Guardian: Runs at the end of every content-producing chain; reviews all output against the tenant brand standard, flags specific violations, and returns a cleared version with corrections noted. Two layers of enforcement: in-prompt standing instruction + Guardian audit.
+4.6.6.3 Multi-Tenant Brand Layer (Two User Groups)
+Spencer Trask supertenant: Pre-loaded with the firm's brand brief, voice standards, institutional history, executive-positioning guidance (Kevin Kimberlin), and current priorities. Used for venture announcements, investor communications, thought-leadership campaigns, press outreach, earned media strategy.
+Portfolio company tenants: Same agents, same orchestration, same debate model, same UI — only the brand layer changes. Each portfolio company (e.g., Tearscan, GTEdge) gets a MARC.AI instance pre-loaded with its own brand brief, product context, target audiences, approved language, and spokesperson guidance. Brand layer is configuration, not embedded logic.
+Centralized infrastructure: Spencer Trask operates the platform; portfolio companies access through their branded front door. Roles: Spencer Trask communications team (full access), portfolio company users (brand-scoped access), Kimberlin and principals (streamlined executive interface).
+4.6.6.4 Outputs, Distribution & Audit
+Deliverables: Every content-producing agent emits a downloadable Word document with a tenant-branded header, agent name, and date. Copy and download buttons on every card.
+Push-to-Publish: LinkedIn posts route to scheduling queues; press releases to wire distribution; pitch letters to email drafts. All push-to-publish actions require human acknowledgement (Type 2 by default; Type 1 / Red Rectangle for press wire and investor communications).
+Live Communication Feed & Run Log: Real-time agent-to-agent messages stream at the top of the workspace in-character; every session is recorded in the run log with full provenance and 7-year retention.
+4.6.6.5 ST3 Backbone Integration
+MAKER mapping: Each MARC.AI agent run decomposes into Major (6.0) → Medium (6.6) → Mini (per agent activation) → Nano (per tool/web-search call). K-threshold voting applies at debate handoffs; the existing v5 debate model is the working pattern.
+Triple-Write: Every brief, agent output, debate transcript, brand-voice review, and published deliverable is written atomically to PostgreSQL, Neo4j (relationship graph linking briefs, deliverables, tenants), and Pinecone (semantic content vectors).
+Red Rectangle triggers: Press wire distribution, regulated investor communications, statements attributed to named principals, and any deliverable that fails Brand Voice Guardian after two passes.
+RVI / VP Ledger: Published campaigns earn VP per Module VI policy (illustrative: 5,000 VP per accepted press placement, 10,000 VP per investor-letter cycle, 25,000 VP per fully-executed venture-launch campaign). Brand violations forfeit VP at the rate set in the company incentive policy.
+Coaching Layer interlock (§2.4): Executive-communications agents may consult the assigned CMO Digital Twin (e.g., Apple-era marketing leadership) during persona-sensitive deliverables; consultations are logged and counted toward Coach Brier calibration.
+4.7 Module VII — Continuing Growth & Health (7.0)
+
+The specific data and process requirements for this module will be sourced from The Entrepreneur Manual.   The teams will agree upon the deliverables before development begins in a 3-to-5-day sprint cycle.  
+
+7.1 Business Plan Adherence & Updating
+Execute the sandboxed Monthly Operational Review simulations.
+7.2 MBO / MBE System Enforcement
+Performance Monitoring Agent tracks Key Results and flags MBE alerts.
+7.3 Lean & Innovative Operation Maintenance
+Benchmark organizational velocity against Continuous Learning Engine patterns.
+7.4 Critical Health Metrics Monitoring
+Flag defect rates, growth lag, or low employee incentive pool depletion.
+5. Venture Incentive Program (VIP)
+5.1 Milestone VP Pools
+Achieving Major and Medium milestones unlocks Venture Points (VP) pools for the team. Illustrative defaults (configurable per company):
+Closing Series A → 150,000 VP pool.
+First $1M ARR → 250,000 VP pool.
+Profitable quarter → 100,000 VP pool.
+Successful Module I → III Gate exit → 50,000 VP pool.
+5.2 Task-Level Relative Value Index (RVI)
+Every Nano-task carries an automatically computed Relative Value Index based on complexity, time-criticality, dependency centrality, and strategic impact. RVI directly drives the value of completion in VP and USDC.
+5.3 Real-Time Settlement & Forfeiture
+On verified Nano-task completion, the system instantly triggers a USDC nanopayment (Circle infrastructure) and deposits VP / stock tokens into the user's ledger.
+Forfeiture mechanics: VP is debited for missed deadlines, failed OKRs, or rejected MAKER consensus rounds. Forfeiture rules are transparent and configurable per company.
+All ledger movements are immutable, audit-logged, and reconcilable to the second.
+6. Gap Analysis & Proposed Resolutions
+Critical evaluation of v1 identified the following functional, non-functional, and operational gaps. Each is paired with a proposed resolution that has been incorporated into this revised PRD.
+LeapFrog, CR Labs, and Spencer Trask will incorporate these resolutions plus other requirements in Version 2 of the PRD before commencing engineering.
+
+
+ID
+Gap
+Description
+Proposed Resolution
+G-01
+Capacity & Cost Ceiling for Agent Swarm
+v1 specifies 50+ micro-agents and K=5 voting but never bounds compute spend per Nano-task, monthly per tenant, or per simulation run. Risk of runaway cloud spend.
+Introduce per-tenant compute budgets with circuit breakers. Track $/Nano-task and $/VP earned as first-class KPIs. Auto-throttle non-critical decompositions when budget thresholds are crossed.
+G-02
+Conflict Resolution When K-Threshold Fails
+v1 says 'consensus required' but does not specify what happens when the council cannot reach K of 5.
+Three-tier fallback: (1) re-run with augmented context, (2) widen the council and re-vote, (3) auto-escalate Red Rectangle to the assigned human owner with full reasoning traces.
+G-03
+Bidirectional Propagation SLA
+v1 says 'instantly propagates' but defines no SLA, conflict resolution, or eventual-consistency policy across PostgreSQL / Neo4j / Pinecone.
+Define <2s P95 propagation SLA; use a CDC bus (Debezium or Kafka) with idempotent writers; ledger writes are the system of record and serve as the tiebreaker on conflict.
+G-04
+Offline / Degraded-Mode Behavior
+v1 does not define behavior when an LLM provider is degraded, a database is unavailable, or the user is offline.
+Define explicit degraded modes: (1) read-only View access, (2) local agent fallback for Twin coaching, (3) hold-and-retry queue for ledger updates with full reconciliation on recovery.
+G-05
+Sandbox Promotion Semantics
+Monthly Operational Review describes critique but is unclear on how approved changes are merged back into the live graph atomically.
+Use Git-style PRs against the Venture Graph: a sandbox produces a diff, human Red Rectangle approves, atomic merge with rollback if any downstream propagation fails.
+G-06
+Human-Only Task Catalog
+Red Rectangle criteria are described illustratively but never enumerated and versioned.
+Maintain a versioned Human-Only Action Catalog (legal, HR, compensation, regulated communications, cap-table changes, capital deployment >$X). Catalog changes are themselves Red Rectangle events.
+G-07
+Agent Identity, Provenance & Attestation
+v1 mentions a council of 5+ models but does not define identity, version pinning, or attestation.
+Every agent is identified by (model, version, system-prompt hash, training-data fingerprint). Every council vote logs the participating agents and their signatures. Versions are pinned per company.
+G-08
+Data Residency & Compliance
+Multi-tenancy is defined but compliance scope (SOC 2, GDPR, CCPA, HIPAA where applicable) is not.
+Day-1 scope: SOC 2 Type I readiness; Day-90 scope: SOC 2 Type II audit kickoff; GDPR/CCPA DSAR workflows; per-tenant data-residency selection (US, EU). HIPAA out of scope for MVP.
+G-09
+Onboarding the First Venture
+v1 does not specify how a venture is initially ingested or how founder context is captured. Just upload the Deck, Business Plan, website, Linkedin page, and any other relevant information
+Define a structured Founder Intake Workflow (voice + form): a guided 60-minute intake produces the seed graph, identifies Module 0 (Gate selection: Team Formation vs Single Hire), and instantiates the company tenant.
+G-10
+Telemetry, Observability & KPIs
+v1 does not specify what the platform itself measures about itself.
+Define ST3 platform KPIs: Nano-tasks/day, agent vs human ratio per company, Red Rectangle response time (SLA <4h critical), Brier-score trend, $/VP earned, simulation/reality drift. All visible on the supertenant Operations View.
+G-11
+Acceptance Testing for the 944 Library
+v1 references the library but does not define how it is updated, validated, or version-pinned.
+Version the 944 library as a versioned dataset; require a regression suite that benchmarks scorecard outputs against historical ground truth on every library update.
+G-12
+USDC Nanopayment Failure Modes
+v1 specifies real-time USDC payouts but not how to handle on-chain failures, gas fluctuations, or jurisdictional restrictions.
+Use Circle Programmable Wallets with retry and idempotency keys; quarantine queue for jurisdiction-blocked recipients; reconciliation report nightly. Off-chain VP ledger is canonical; USDC is a settlement layer.
+G-13
+Adversarial Robustness
+v1 does not address prompt injection, agent collusion, or training-data poisoning.
+Mandatory adversarial test suite (prompt injection, jailbreak, council collusion). Council diversity is enforced architecturally (different vendors, different training cutoffs). Red-team exercise during Phase 3.
+G-14
+Human Burnout / Cognitive Load
+v1 mandates 4-hour focus blocks and Twin coaching but does not address human well-being.
+View 4 includes mandatory break enforcement, weekly cognitive-load self-assessment, and Twin-mediated escalation if a contributor's Red Rectangle response time degrades. HR-config alarm thresholds.
+G-15
+Exit, Data Portability & Tenant Off-Ramp
+v1 does not address how a portfolio company exits the platform (post-acquisition, post-IPO, or for cause).
+Define a portable tenant export: full Venture Graph dump (PostgreSQL + Neo4j + Pinecone vectors + memory .md files + ledger CSV) within 30 days of off-ramp request; cryptographically signed.
+G-16
+CR Labs Baseline Integration Risk (NEW in v3.0)
+Module II inherits ~50% of StarGrade scope from the CR Labs codebase. Risks: undocumented assumptions, divergent schema, test-coverage gaps, license/IP transfer, and incompatible LLM-Builder/Reviewer prompts vs ST3 MAKER conventions.
+Week-5 gap-fit assessment owned by Module II tech lead. Deliverables: code inventory, schema diff vs v1.4, test-coverage report, IP/license memo signed by counsel, and a written 'inherited debt' backlog. CR Labs port is the Phase 2 gating exit criterion.
+G-17
+Cross-Module Data Contracts (NEW in v3.0)
+StarGrade outputs (headcount, time-base, mbo_targets, incentive_structure) are consumed by Modules IV, V, VI, VII but no formal contract or schema versioning is defined.
+Publish a Module II → IV/V/VI/VII data contract: schema, version, change-management policy. Breaking changes require Red Rectangle approval at the supertenant level. Contract tests gate every Module II release.
+G-18
+NYC LL 144 AEDT Annual Audit Operations (NEW in v3.0)
+NYC LL 144 requires an annual independent AEDT bias audit before any NYC-jurisdiction use; v2.0 mentions compliance but does not assign owner, evidence pack, or cadence.
+Compliance Lead owns the annual audit; bias_audit_snapshots table is the system of record; engage an independent auditor by Day 60 of every year; pre-launch audit completed by Day 80 for the launch tenant.
+G-19
+Sourcing Vendor Lock-in (NEW in v3.0)
+HarvestAgent depends on People Data Labs (PDL) for candidate sourcing — single-vendor risk on availability, price, and data quality.
+Abstract sourcing behind a Sourcing Provider Interface; certify a fallback provider (e.g., Clearbit, Apollo) by Day 90; per-tenant cost budget enforced by HarvestAgent before any PDL call; nightly cost reconciliation report.
+G-20
+Module II VP Pool Sizing (NEW in v3.0)
+v2.0 incentive defaults addressed Series A and ARR milestones but did not assign VP rewards to hiring outcomes, which are the highest-leverage early-stage decisions.
+Define Module II VP pool defaults (25k first key hire, 50k complete first team, 10k per validated A-Player at 12-month MBO review) and forfeiture mechanics on mis-hires identified by Topgrading C-Player classification within 12 months.
+G-21
+Coach Likeness, Right-of-Publicity & IP (NEW in v4.0)
+Digital Twins of real (living or deceased) founders implicate right-of-publicity, defamation, and trademark exposure across multiple jurisdictions. Estate consent, post-mortem publicity rights, and authorized-biography licensing are not addressed in v3.0.
+Counsel-led review of every coach persona before production; written license or fair-use memo for each source corpus; explicit AI-persona disclosure on every coach response; opt-out workflow for estates; exclude personas where rights cannot be cleared.
+G-22
+Coach Calibration & Quality (NEW in v4.0)
+v3.0 did not define how to verify a 'Steve Jobs Twin' actually emulates Steve Jobs's reasoning patterns. Without calibration, coaches risk becoming generic AI assistants with celebrity branding.
+Each coach benchmarked against ≥20 historical decisions documented in the source corpus; Brier scorer measures persona alignment quality; coaches scoring below threshold rejected and re-trained; quarterly re-calibration.
+G-23
+Coach Training-Source Sourcing & Provenance (NEW in v4.0)
+v3.0 did not specify what training and reference material is admissible for coach production, creating risk of scraped or unauthorized content.
+Strict source policy: only authorized biographies, autobiographies, archived interviews, shareholder letters, public speeches, and authorized transcripts. License/usage documented per source. CR Labs ingestion module enforces source admission at intake.
+G-24
+Coach Language, Cultural Coverage & Accessibility (NEW in v4.0)
+v3.0 default coach roster is English-only and skews to a particular era and geography; some Spencer Trask portfolio companies operate in non-English markets.
+Day-90 MVP ships in English; i18n roadmap for top 4 additional languages within 180 days; intentional roster diversity across geography, era, and industry codified in Coaching Council policy.
+G-25
+MARC.AI Prototype-to-Production Migration (NEW in v5.0)
+MARC.AI v5 is a working single-file HTML prototype with 39 agents, debate, web search, and live API integration — built independently by the Spencer Trask CCO with no technical co-developer. Productionizing it carries risk of regression, lost behavior, and persona drift if rebuilt naïvely.
+Port (do not rewrite) the v5 orchestration, agent roster, and debate model onto the ST3 backbone. Maintain a frozen behavioral baseline (recorded run logs from v5) as a regression suite; the Week-7 port-validation report must show parity on ≥20 reference scenarios before any net-new feature work.
+G-26
+Multi-Tenant Brand Layer Isolation (NEW in v5.0)
+MARC.AI must serve Spencer Trask supertenant and multiple portfolio companies with separate brand layers. Risk: brand-layer leakage between tenants (e.g., a portfolio company press release accidentally adopting Spencer Trask voice).
+Brand layer is configuration, not embedded logic. Tenant-scoped system prompts loaded per request from the tenant's brand brief; contract tests verify Brand Voice Guardian never approves cross-tenant voice mixing; quarterly red-team test on brand isolation.
+G-27
+Push-to-Publish Integration Safety (NEW in v5.0)
+Push-to-publish to LinkedIn, press wire, and email creates real-world distribution actions. Erroneous publish (wrong tenant, embargo violation, regulatory misstatement) cannot be reversed.
+All publish actions are Type 1 (Red Rectangle) by default for press wire and investor communications; Type 2 with mandatory human ack for social and email. Two-person rule for any externally-attributed principal statement. Embargo and DNS-style holds enforced before send.
+G-28
+Agent Persona Drift at Scale (NEW in v5.0)
+MARC.AI personas (Rigorous Contrarian, Exacting Editor, Recovering Journalist, etc.) shape output quality. Without monitoring, personas drift toward generic LLM outputs over time and as base models change.
+Persona regression suite per agent (10+ canonical prompts with expected stylistic markers); Brier-scored persona-fidelity metric; auto-alert if persona consistency falls below threshold across consecutive runs; pinned model versions per agent until validated.
+
+
+6.1 Gaps Closed by StarGrade Integration (v7.0)
+Integrating the StarGrade detail (§4.2) into the PRD closes or materially advances several v2.0 gaps. They are kept on the register with status notes.
+G-06 Human-Only Action Catalog — Closed for Module II. StarGrade's HITL gates (0, 1, 2, 3, 4, 4.5) are concrete instances of the catalog and serve as the canonical template for Modules I, III–VII.
+G-08 Compliance Scope — Partially closed. StarGrade adds explicit EEOC + NYC LL 144 (AEDT) coverage with bias_audit_snapshots, 4/5ths Rule monitoring, AI disclosure, and adverse-action workflow. Remaining work: SOC 2 Type II and GDPR DSAR per existing roadmap.
+G-09 Onboarding the First Venture — Partially closed. StarGrade Gate 0 (RDP + Mode Select) is the working pattern for Module II's portion of the Founder Intake Workflow.
+G-13 Adversarial Robustness — Partially closed. StarGrade's 5 synthetic archetypes (incl. Hidden B-Player and protected-class personas) and LLM-Builder vs LLM-Reviewer protocol are reusable as the template for all module-level adversarial suites.
+G-01 Compute Cost Ceiling — Partially closed. StarGrade's PDL cost guardrails (Appendix C of v1.4) are the working pattern; per-tenant budget circuit breakers still required platform-wide.
+
+6.2 Gaps Closed or Advanced by Coaching Layer (v7.0)
+Adding the Coaching Layer (§2.4) closes or materially advances additional v2.0/v3.0 gaps.
+G-14 Human Burnout / Cognitive Load — Partially closed. Coaches operate as the first line of cognitive-load management inside View 4, mediating escalation, intercepting distractions, and providing emotional support.
+G-07 Agent Identity, Provenance & Attestation — Partially advanced. Coaches carry explicit provenance (sources cited, calibration score, model + version pin) on every response, providing a working pattern for the platform-wide identity standard.
+7. Quality Assurance & Standards
+Quality is built into ST3's critical path, not bolted on. Every layer carries explicit testing protocols, performance metrics, and acceptance criteria. Quality gates are enforced in CI/CD and block release on failure.
+7.1 Testing Protocols
+7.1.1 Unit Testing
+Minimum 90% line coverage on the Backbone (Venture Graph, MAKER engine, RVI ledger, Decision Pipeline).
+Minimum 80% line coverage on all module workflows, agent harnesses, and View 1–4 UI components.
+Mutation-testing score ≥ 70% on critical-path code (Stryker for TS, mutmut for Python).
+Property-based testing (Hypothesis / fast-check) for MAKER decomposition invariants and RVI math.
+7.1.2 Integration Testing
+End-to-end agentic pipeline tests: ingest → decompose → vote → execute → triple-write → propagate → ledger update.
+Database contract tests across PostgreSQL, Neo4j, and Pinecone with chaos-engineering scenarios (network partition, slow nodes).
+Red Rectangle escalation flow validated end-to-end including push notification, voice alert, and human acknowledgement.
+Monthly Operational Review sandbox-to-production diff merge tested with rollback on failed propagation.
+7.1.3 Agentic & Decision-Quality Testing
+Karpathy Loop self-evaluation runs nightly; capability regression triggers an automatic blocker on release.
+Council diversity audit: verify K-threshold votes include the configured minimum architecture diversity and version pinning.
+Adversarial test suite: 200+ prompt-injection cases, 50+ jailbreak attempts, 20+ council-collusion scenarios. Zero criticals to release.
+Brier-score calibration check across 17 Thinking Personas; any persona with Brier > threshold is auto-weighted down.
+7.1.4 User Acceptance Testing (UAT)
+Two internal Spencer Trask founders complete a 14-day UAT in pre-production with full Phase 2 execution mode.
+Acceptance scenarios cover all four Views, the Red Rectangle inbox, USDC payout flow, and the Monthly Operational Review.
+UAT sign-off requires: 0 P1 defects, ≤ 3 P2 defects, NPS ≥ 8 from each participating founder.
+7.1.5 Performance & Load Testing
+Backbone propagation: <2s P95 from Nano-task verification to View 2 ledger update under nominal load (10 concurrent tenants, 1,000 Nano-tasks/min/tenant).
+Massive Parallel Simulation: 10,000 simulated paths per Major milestone complete in <60 minutes on the reference cluster.
+View 4 daily-block UI latency: <100ms P95 for any interaction; <300ms for Twin coaching response.
+Ledger reconciliation: nightly job completes in <5 minutes per tenant with zero drift.
+7.2 Performance Metrics & SLAs
+Metric
+Target
+Measurement
+Severity if Missed
+Backbone availability
+99.9% monthly
+Synthetic uptime probe
+P1
+Nano-task verification latency
+<5s P95
+OpenTelemetry trace
+P2
+Triple-write propagation
+<2s P95
+CDC lag metric
+P1
+Red Rectangle critical response
+<4h human ack
+Inbox SLA timer
+P1
+USDC payout settlement
+<60s P95 after task verify
+On-chain confirm
+P2
+Monthly Operational Review run
+<2h end-to-end
+Pipeline duration
+P3
+Simulation throughput
+10k paths / 60min / Major
+Job benchmark
+P3
+Council vote round-trip
+<8s P95
+MAKER trace
+P2
+Council Brier score drift
+<0.05 month-over-month
+Calibration job
+P2
+Brand-new venture onboarding
+<60 minutes founder intake
+Intake timer
+P3
+
+
+7.3 Acceptance Criterial
+All acceptance criteria below must be met before public launch on Day 90.
+AC-1 Backbone: End-to-end ingestion → execution → ledger update completes on a reference venture with zero data loss across 1,000 consecutive runs.
+AC-2 MAKER: K-threshold voting reaches consensus on 99%+ of decompositions; the remaining 1% are correctly escalated to Red Rectangle.
+AC-3 Decision Pipeline: 100% of high-stakes decisions produce a Structured Decision Report (JSON) in LangSmith with full Cynefin classification, debate transcript, and AAR.
+AC-4 Multi-Tenancy: Penetration tester cannot read or modify tenant B's data while authenticated as tenant A across 100 attempted exploits.
+AC-5 RVI / Ledger: Daily reconciliation between Nano-task ledger, VP ledger, and USDC on-chain settlement shows zero drift over 30 consecutive days.
+AC-6 Pilot: One real Spencer Trask portfolio company completes Phase 1 Simulation Mode and transitions to Phase 2 Execution Mode by Day 85.
+AC-7 Security: External penetration test and SOC 2 readiness assessment completed with zero critical findings open at launch.
+AC-8 Accessibility: View 1–4 web interfaces pass WCAG 2.1 AA audit; Twin voice coaching available in English with planned i18n.
+7.4 Security Protocols
+Security requirements from v1 are retained and strengthened with explicit testing protocols.  These security protocols will be finalized between the teams in the first requirement acceptance phase 1.
+Identity & Access: OIDC SSO (Okta/Auth0), MFA required for all roles X.0 and X.X; hardware-key required for supertenant administrators.
+Tenant Isolation: Schema-isolated PostgreSQL, namespaced Neo4j databases, per-tenant Pinecone indexes; row-level security policies enforced and contract-tested.
+Encryption: TLS 1.3 in transit, AES-256-GCM at rest, per-tenant KEKs in AWS KMS, customer-managed-key option for enterprise tenants.
+Audit & Traceability: 100% of decisions, votes, and ledger movements logged immutably; LangSmith traces retained 7 years for regulated workflows.
+Supply-Chain Security: SBOM generated on every build; Snyk + Dependabot + secret-scanning in CI; signed container images (cosign).
+Compliance Roadmap: Day-1 readiness for SOC 2 Type I controls; SOC 2 Type II audit kicked off Day 90; GDPR/CCPA DSAR workflows operational at launch.
+Incident Response: PagerDuty rotation, documented IR runbook, 30-minute response SLA on P1, tabletop exercise during Phase 3.
+AI Safety: Hard-coded refusal taxonomy for agents (no irreversible action without Red Rectangle ack); adversarial robustness test suite gating release; council architectural diversity policy enforced.
+7.5 Security Sign-Off Authorities
+Security requirements at ST3 are signed off by two named authorities: Ron Buesing and Kevin Latchford. Their joint sign-off is a hard prerequisite for any Phase Charter that crosses a security-sensitive surface and for any Phase Exit Memo that asserts security gates are green. Their authority is independent of the build team and reports directly to the CTO and the board.
+7.5.1 Named Authorities
+Ron Buesing — Security Sign-Off Authority: Owns security architecture review, threat modeling, and approval of any architectural change that touches authentication, authorization, tenant isolation, key management, or audit logging. Counter-signs Phase 1 Architecture Review and every Phase Exit Memo's security section.
+7.5.2 Sign-Off Scope
+Ron Buesing and Kevin Latch jointly sign off on the following items. No phase exits with any of these in a non-green state without their explicit waiver, which is itself a Red Rectangle event to the supertenant audit log.
+Security requirements in §7.4 (Identity & Access, Tenant Isolation, Encryption, Audit & Traceability, Supply-Chain Security, Compliance Roadmap, Incident Response, AI Safety).
+Architecture Decision Records that touch any security surface.
+Internal security scan results at the end of Phase 1 (zero critical findings is the hard gate).
+External penetration test scope, vendor selection, and final findings in Phase 3.
+SOC 2 Type I readiness scorecard at Phase 3 Day 75 and SOC 2 Type II audit kickoff at Day 90.
+NYC LL 144 AEDT bias audit completion before any NYC-jurisdiction tenant goes live.
+Tenant off-ramp / data export workflow validation (G-15).
+Adversarial test-suite results (prompt injection, jailbreak, council collusion, brand-layer red-team).
+Any Red Rectangle event tagged as a security incident, suspected breach, or compliance deviation.
+7.5.3 Sign-Off Mechanics
+Cadence: Buesing and Latch participate in Day 4 of every Phase Opening Cycle (legal/IP/privacy/security review) and Day 2 of every Phase Closing Cycle (hard-gate verification).
+Quorum: Both signatures required for security-critical exits. If one is unavailable, the Phase Exit is held until both can sign or the CTO documents a temporary delegation, which is itself a Red Rectangle event.
+Independence: Neither Buesing nor Latch reports into the build organization for ST3; their sign-off is independent verification per §8.7.6.
+Documented in: Phase Charter and Phase Exit Memo carry their signatures alongside CPO, CTO, Compliance Lead, and the pilot founder. Charter and Exit Memo templates updated to include their signature blocks.
+Escalation: If Buesing and Latch disagree, the matter escalates to the CTO; if they jointly veto a phase exit on security grounds, the veto becomes a board-level Red Rectangle event and the phase exit is deferred.
+8. Three-Phase Delivery Plan
+ST3 is delivered in three strict 30-day phases inside the 90-day window. Each phase opens with a 5-day Requirements & Sign-Off cycle, contains 20 days of Build & Test execution, and closes with a 5-day Acceptance & Sign-Off cycle. The critical path is the Backbone, MAKER engine, and Decision Intelligence Pipeline — these are built end-to-end in Phase 1 to defeat the v1 premortem failure mode. Modules, coaching, and marketing layers come after the spine is verifiably propagating value.
+8.1 Gating Posture (Hard vs Advisory)
+Per executive direction, phase exits are gated by spine-critical items only. All other items are tracked and documented but are advisory — they inform Go/No-Go judgment without unilaterally blocking the phase exit.
+Hard gates (block phase exit): Backbone integrity — verified Nano-task end-to-end propagation, triple-write atomicity, MAKER K-threshold consensus on the reference fixture, RVI/ledger reconciliation with zero drift. Security findings — zero open critical security findings from internal scan (Phase 1), external pen test (Phase 3).
+Advisory gates (documented, surfaced at sign-off): ADRs, vendor contracts, premortem, Definition of Done, accessibility audit, budget burn vs plan, pilot pre-onboarding readiness, knowledge-transfer artifacts, documentation deliverables, NYC LL 144 audit pack, SOC 2 readiness items. Each is reported in the Phase Exit Memo with a status; the Steering Committee weighs them in the Go/No-Go decision but they do not unilaterally block exit.
+Why this posture: Hard-gating everything risks paralysis in a 90-day window with two inherited codebases (CR Labs StarGrade + 5 coaches, MARC.AI v5). Spine-only hard gates protect the irreversible-failure surfaces (data, security) while leaving judgment room for the Steering Committee on the rest.
+8.2 The 5-Day Requirements & Sign-Off Cycle (Template)
+Applied identically at the start and end of each phase.
+Opening 5-Day Requirements & Charter Cycle
+Day 1 — Requirements Walkthrough: CPO, CTO, Compliance Lead, vendor leads (CR Labs, Barrett Solutions), and the pilot founder walk through the phase scope, dependencies, and inbound contracts.
+Day 2 — ADRs & Risk Register: Architecture Decision Records drafted for any material design or vendor choice; per-phase risk register updated; explicit kill criteria named (e.g., 'MAKER consensus < 95% on Day 25 = halt and re-scope').
+Day 3 — Scope Freeze: In-scope and out-of-scope written; dependencies confirmed; per-phase compute and headcount budget signed.
+Day 4 — Legal / IP / Privacy / Security Review: Counsel review of inherited materials, license memos, right-of-publicity clearances, data-residency confirmations, and security-architecture review with Ron Buesing and Kevin Latch (§7.5).
+Day 5 — Phase Charter Signed: Charter signed by CPO + CTO + Compliance Lead + Ron Buesing + Kevin Latch + pilot founder. No build work starts until the Charter is countersigned by all required signers.
+Closing 5-Day Acceptance & Sign-Off Cycle
+Day 1 — Internal Demo: Live demo against the reference venture; not document review. Engineering walks the Steering Committee through the phase's vertical slice in production-like environment.
+Day 2 — Hard-Gate Verification: Backbone integrity tests and security scans executed in front of the committee. Ron Buesing and Kevin Latch review and countersign the security results live. Pass/fail recorded.
+Day 3 — Advisory-Gate Review: ADRs, vendor status, budget burn, premortem outcomes, DoD status, pilot pre-onboarding state, KT artifacts, documentation — each reported with status (green/amber/red).
+Day 4 — Steering Committee Go/No-Go: Hard gates must be green to proceed. Advisory items inform but do not block. Decision recorded as a Red Rectangle to the supertenant audit log.
+Day 5 — Phase Exit Memo & Retro: Phase Exit Memo signed by CPO + CTO + Compliance Lead + Ron Buesing + Kevin Latch + pilot founder; published; retrospective held; lessons fed into the next phase's Day-1 walkthrough.
+8.3 Phase 1 — Foundation & Spine (Days 1–30)
+Objective: Stand up a vertical slice of the Backbone with one verified Nano-task flowing from MAKER vote through triple-write to ledger update on a reference fixture. End-state: the spine is real, propagating value, and ready to carry modules.
+Days
+Workstreams
+Exit Criteria
+1–5
+Phase 1 Opening Cycle: Requirements walkthrough, ADRs for Backbone stack (PostgreSQL, Neo4j, Pinecone, CDC bus), risk register, kill criteria, vendor leads identified, Phase 1 Charter signed.
+Phase 1 Charter signed; ADRs published; risk register and kill criteria documented.
+6–10
+Tenant provisioning, IaC bootstrap, CI/CD, observability scaffolding. PostgreSQL + Neo4j + Pinecone wired with per-tenant schemas/namespaces. Founder Intake Workflow stubbed.
+First tenant provisioned in <10 min; triple-write smoke test green.
+11–15
+Venture Graph data model committed. MAKER engine v0: decomposition council with 5 model adapters and K-threshold voting; LangSmith tracing live.
+MAKER decomposes a fixture Major into Nano with zero-error rate >99% across 1k runs.
+16–20
+Decision Intelligence Pipeline v0: Cynefin Classifier, Reversibility Gate, Debate Engine stub, Assumption Tracker, Brier scorer. RVI math + ledger schema.
+Structured Decision Report (JSON) produced for every vote; ledger writes idempotent and reconciled.
+21–25
+Red Rectangle escalation path end-to-end (UI + push + voice). RBAC model live. SOC 2 readiness assessment kickoff. Internal architecture review.
+Red Rectangle correctly triggered on Type 1 fixture; RBAC contract tests green; internal security scan zero criticals.
+26–30
+Phase 1 Closing Cycle: Internal demo, hard-gate verification (Backbone integrity + security), advisory-gate review (ADRs, budget, premortem), Steering Committee Go/No-Go, Phase 1 Exit Memo, retro.
+HARD: one Nano-task verified by MAKER → triple-write → RVI → ledger → Red Rectangle on Type 1, zero critical security findings. ADVISORY: ADRs current, premortem done, budget on plan, KT plan drafted for CR Labs and MARC.AI.
+
+
+8.4 Phase 2 — Modules, Coaching & Marketing (Days 31–60)
+Objective: Light up the 7 Modules on the verified spine, port the three inherited assets (CR Labs StarGrade, CR Labs coach baseline + full 25-coach roster, MARC.AI v5), and stand up the Four-View human interface plus the Monthly Operational Review sandbox.
+Days
+Workstreams
+Exit Criteria
+31–35
+Phase 2 Opening Cycle: Requirements walkthrough with CR Labs (StarGrade + Coach handoff) and Barrett Solutions (MARC.AI port). ADRs for port-not-rewrite strategy; vendor MSAs and IP-transfer memos signed; KT calendar booked; Phase 2 Charter signed.
+Phase 2 Charter signed; CR Labs and MARC.AI IP/license memos countersigned; KT sessions on the calendar.
+36–40
+Module II CR Labs port (REQ-MII-0): gap-fit assessment, schema diff, inherited-debt backlog. HarvestAgent + PDL integration validated. Module I implemented on the Backbone. Persistent memory .md profiles live. Pilot founder pre-onboarding kicks off in parallel.
+CR Labs gap-fit assessment signed off. Modules I and II Steps A–F E2E green. Pilot founder Intake Workflow underway.
+41–45
+Module II Steps G–K net-new build (Goal Alignment, Incentive Builder, MBO/MBE, Time Base Alignment). Modules III–IV: Financial Modeling Agent, IP filing workflows, 5-year proforma generator. View 1 and View 2 UIs.
+Module II E2E Gate 0 → Time Base Schedule produces DB record for all 11 Steps A–K. View 1 + View 2 render live state at <2s P95 propagation.
+46–50
+Modules V–VII. CR Labs coach ingestion pipeline + 5 baseline coaches deployed and validated (REQ-COACH-0). MARC.AI v5 ported onto the ST3 backbone (REQ-MARCAI-0): orchestration, 39 agents, debate, web search, brand layer, run log. Multi-tenant brand isolation contract tests passing. View 3 UI. USDC Circle integration.
+USDC payout fires on Nano-task verify; View 3 rollups correct; 5 CR Labs coaches respond with calibration above threshold; MARC.AI port-validation parity on ≥20 reference scenarios.
+51–55
+Net-new coach production: 20 additional Digital Twins (Product 4, Sales 4, CFO 4, CTO 4, CMO 4) to reach 25-coach roster. View 4 UI. Massive Parallel Simulation engine v1. Monthly Operational Review sandbox with Rogues' Gallery from full roster.
+≥25 coaches live and calibrated; sandbox runs a 1k-path simulation with Rogues' Gallery critique; View 4 daily focus block runs end-to-end with Twin coaching.
+56–60
+Phase 2 Closing Cycle: Internal demo (founder runs a 4-hour focus block, Red Rectangle intercepts a Type 1, sandbox runs Monthly Operational Review), hard-gate verification (Backbone integrity at scale, security scan), advisory review, Steering Committee Go/No-Go, Phase 2 Exit Memo, retro.
+HARD: Backbone propagation <2s P95 with 25-coach + MARC.AI + Module II load; zero critical security findings. ADVISORY: vendor handoffs documented, budget on plan, accessibility scan started, pilot pre-onboarding ready for Phase 3.
+
+
+8.5 Phase 3 — Hardening, Pilot & Launch (Days 61–90)
+Objective: Drive all §7.3 acceptance criteria to green, complete external pen test, run SOC 2 Type I readiness, conduct independent verification, onboard the first real Spencer Trask portfolio company, complete UAT, and ship.
+Days
+Workstreams
+Exit Criteria
+61–65
+Phase 3 Opening Cycle: Requirements walkthrough with pilot founder, UAT plan, launch readiness criteria, comms plan, rollback plan, Phase 3 Charter signed.
+Phase 3 Charter signed; UAT scope and acceptance criteria countersigned by pilot founder; rollback plan documented.
+66–70
+Full regression and integration test pass on all 7 Modules + Coaching + MARC.AI. Karpathy Loop nightly evaluation live. Adversarial test suite executed (prompt injection, jailbreak, council collusion, brand-layer cross-tenant red-team).
+0 P1 / ≤5 P2 defects open; adversarial suite green; brand isolation red-team clean.
+71–75
+Performance and load testing at target SLA. External penetration test. Independent code review of the Backbone. SOC 2 Type I readiness audit. NYC LL 144 AEDT audit kickoff. Accessibility (WCAG 2.1 AA) audit and remediation.
+All §7.2 SLA targets met; pen-test zero criticals; independent code review report received; WCAG passes; SOC 2 readiness scorecard complete.
+76–80
+First real Spencer Trask portfolio company fully onboarded through Phase 1 → Phase 2 transition on the platform. UAT with 2 internal founders begins. Tenant off-ramp / data export workflow validated. Compliance documentation finalized.
+Pilot tenant in Phase 2 (Execution Mode); UAT first half complete; off-ramp test successful.
+81–85
+UAT continues to completion. Launch readiness review. Day-91+ roadmap drafted. Communications plan executed (internal, portfolio companies, press) using MARC.AI itself.
+UAT signed off: 0 P1 defects, NPS ≥ 8; launch readiness review green; press kit ready.
+86–90
+Phase 3 Closing Cycle: Final live demo to the board, hard-gate verification, advisory review, Final Go/No-Go (recorded as a board-level Red Rectangle), public/limited launch, Day-90 retrospective, Day-91+ roadmap published.
+HARD: all §7.3 AC green; zero critical security findings; pilot in Phase 2. ADVISORY: documentation complete, KT signed off, budget reconciled, SOC 2 Type II audit kicked off. Launch executed.
+
+
+8.6 Risk Register & Kill Criteria
+Each phase opens with explicit kill criteria — measurable signals that, if hit, force the Steering Committee to halt and re-scope rather than continue building. These are documented in the Phase Charter on Day 2 and reviewed weekly during the phase.
+Phase
+Kill Criterion
+Response
+1
+MAKER K-threshold consensus < 95% on fixture by Day 20.
+Halt; re-scope Decision Pipeline; extend Phase 1 by up to 7 days or descope to 2-phase delivery.
+1
+Triple-write propagation > 5s P95 by Day 25.
+Halt; revisit CDC bus selection (ADR rerun); engage database vendor support.
+1
+Any critical security finding in internal scan unresolved by Day 28.
+No phase exit; remediate before continuing; security finding becomes a board-level Red Rectangle.
+2
+CR Labs gap-fit assessment uncovers >40% rewrite needed (not port).
+Reconvene Steering Committee; renegotiate scope with CR Labs; consider descoping Module II Steps G–K to Phase 3.
+2
+MARC.AI v5 port parity < 80% on reference scenarios by Day 50.
+Halt MARC.AI workstream; engage Jamie Dunne for KT supplement; defer net-new MARC.AI features to post-launch.
+2
+<25 coaches calibrated above threshold by Day 55.
+Reduce roster requirement to a documented per-role minimum; non-blocking advisory item.
+2
+Backbone P95 propagation degrades >50% under combined Module + Coach + MARC.AI load.
+HARD halt; performance triage week; no Phase 2 exit until restored.
+3
+Pen-test surfaces a critical finding within 14 days of launch.
+No launch; finding becomes a board Red Rectangle; remediate or descope.
+3
+Pilot UAT shows P1 defect within 7 days of launch.
+No launch; defer to soft-launch with limited tenants only.
+3
+Board Final Go/No-Go records NO-GO.
+Public launch deferred; Day-90 becomes a checkpoint, not a ship date.
+
+
+8.7 Operational Scaffolding
+The following operational practices run across all three phases. They are advisory by default but are reviewed at each phase exit.
+8.7.1 Premortem Cadence
+In addition to the project-level premortem (§1.2), each phase opens with a 1-hour structured premortem on Day 2: 'It's the last day of this phase and we missed the exit. What killed us?' Outputs feed the risk register.
+8.7.2 Stakeholder Communication Cadence
+Weekly Steering Committee: CPO + CTO + Compliance Lead + Kevin Kimberlin. 30-minute standing slot; status, risks, decisions needed.
+Bi-weekly Board Update: Written + 15-minute briefing; one Red Rectangle event if a hard gate is at risk.
+Vendor Standing Slots: Weekly with CR Labs (Phases 1–2), weekly with Barrett Solutions (Phases 2–3).
+Pilot Founder Cadence: Twice-weekly through Phase 3; daily during UAT.
+Portfolio-Wide Comms: Phase 2 Week 7 announcement of MARC.AI brand-layer onboarding (drafted in MARC.AI itself).
+8.7.3 Budget Review per Phase
+At each phase exit, finance reviews: actual compute spend vs per-tenant ceiling (G-01), per-Nano-task cost, per-VP cost (G-20), headcount burn, vendor invoices vs MSA, and SOC 2 / pen-test / counsel spend. Off-plan items are surfaced to the Steering Committee with corrective recommendations.
+8.7.4 Knowledge Transfer Plan
+CR Labs → ST3 Engineering: StarGrade architecture, schema, and operational playbook (Phase 2 Days 31–35). 5-coach baseline ingestion, calibration suite, and persona maintenance (Phase 2 Days 46–50).
+Jamie Dunne → ST3 Engineering: MARC.AI v5 orchestration logic, debate model, persona instructions, brand-layer architecture, UI design rationale (Phase 2 Days 31–35 and 46–50).
+ST3 Engineering → Operations: Runbooks, on-call rotation, incident response playbook, tenant-onboarding guide, NYC LL 144 audit pack (Phase 3 Days 71–80).
+8.7.5 Rollback & Contingency
+Each phase has a documented rollback plan in the Phase Charter. Rollback triggers, restore points, and fallback paths are explicit. Phase 1 rollback restores to IaC baseline; Phase 2 rollback isolates a failing module while preserving the spine; Phase 3 rollback defers public launch to a soft-launch with limited tenants.
+8.7.6 Independent Verification
+External pen test (Phase 3 Days 71–75): Independent security firm; report direct to CTO and board.
+Independent code review of the Backbone (Phase 3 Days 71–75): Second pair of eyes on the spine; staffed externally or by a Spencer Trask-aligned reviewer not part of build team.
+Red-team exercise (Phase 3 Day 77): Adversarial agent collusion, brand-layer leakage, prompt-injection across modules and coaches.
+SOC 2 readiness audit (Phase 3 Days 71–75): External assessor; report informs the Type II audit kickoff at Day 90.
+NYC LL 144 AEDT bias audit (Phase 3 Days 71–80): Required before any NYC-jurisdiction tenant goes live; auditor independent of build team.
+8.7.7 Definition of Done (DoD) per Phase
+Each phase has a written Definition of Done in the Phase Charter signed by CPO + CTO + Compliance Lead + Ron Buesing + Kevin Latch (for security-bearing items, per §7.5). DoD covers: code coverage targets, security scan status, accessibility status, documentation deliverables (runbooks, on-call docs, tenant onboarding guide, NYC LL 144 audit pack), KT artifact signoff, and post-launch operational handoff state (Phase 3 only). DoD is reviewed at the Phase Exit Memo on Day 5 of the closing cycle.
+9. Governance, Decision Logging & Audit
+Every commit, vote, escalation, and ledger event is traced via LangSmith and stored as a Structured Decision Report (JSON) in the tenant's audit trail. Retention: 7 years.
+Decision Engine outputs are reviewable in a per-tenant Audit View; supertenant has cross-tenant aggregate view (no PII).
+Quarterly platform-level AAR (After-Action Review) reviews calibration, council Brier scores, and decision-quality trends.
+All material changes to the gHuman-Only Action Catalog (G-06) are themselves Red Rectangle events at the supertenant level.
+10. Appendix
+10.1 Glossary
+Term
+Definition
+Backbone
+The unified Three-View interface and underlying Business Planning and Incentive System that serves as the single source of truth. Simulation version ensures all factors are considered before moving forward. Hardened version drives actions and tracks the rewards to the the team and the agents
+MAKER
+     Maximal Agentic decomposition + K-threshold multi-agent voting + Red-Rectangle escalation. See Cognizant.
+Red Rectangle
+Mandatory human-judgment interrupt: red-bordered UI element, push notification, voice alert with full reasoning trace.
+RVI
+Relative Value Index. Value of. Each task valued relative to all other milestones. Per-task score driving VP, USDC, and stock-token settlement.
+VP
+Venture Points. Internal incentive currency convertible to USDC and stock tokens.
+Triple-Write
+Atomic write to PostgreSQL (relational), Neo4j (graph), Pinecone (vector).
+Digital Twin
+Persona-grounded agent for each member of the Team and Rogue’s Gallery contributors (e.g., David Ogilvy for advertizing).
+Rogues' Gallery
+Experts and adversarial Consultant Digital Twins used in Monthly Operational Reviews to stress-test the plan.
+944 Library
+Dr. Gary Lynn's proprietary reference library of 944 product teams used as the success benchmark.
+5-Pillar Scorecard
+Innovation Scorecard derived from the 944 library; perfect 10s correlate with ~98% success.
+Cynefin Classifier
+Decision-domain classifier (Simple, Complicated, Complex, Chaotic).
+Type 1 / Type 2
+Reversibility classification; Type 1 = irreversible (Red Rectangle), Type 2 = reversible (autonomous).
+Karpathy Loop
+Autonomous test-driven evaluation framework for AI capability regression.
+Mirafish-style
+Massive-parallel chronological simulation pattern, applied here to venture stress-testing.
+
+
+10.2 Revision Notes — Changes Across v1 → v2.0 → v3.0 → v4.0 → v5.0 → v6.0 → v7.0
+Summary of structural and content changes in each revision.
+Area
+Change
+v2.0 — Consolidation
+Merged v1's three Revisions (1, 2, ORIGINAL PRD), the duplicated Multi-Agent / RBAC blocks, the GROK3 MAKER discussion, the Zero-Human-Code essay synthesis, and the §3.4 Memory & Simulation Layer into single coherent sections (§2.2, §3, §3.5).
+v2.0 — MAKER
+Promoted MAKER from a sub-discussion to a top-level engine (§3) and added explicit failure-handling, identity, and provenance rules.
+v2.0 — Decision Engine
+Folded v1's Revision 2 'Decision Engine Definition' into §3.3 as a first-class pipeline with explicit logging, calibration, and AAR loop.
+v2.0 — 7 Modules
+Reorganized into §4 with consistent X.0 / X.X / X.X.X numbering and one-line execution descriptions per node.
+v2.0 — Incentives
+Centralized in §5 with explicit forfeiture, on-chain failure modes, and reconciliation rules.
+v2.0 — Gaps
+New §6 with 15 enumerated gaps and proposed resolutions.
+v2.0 — QA
+New §7 with unit/integration/UAT/performance/security testing, SLA table, and 8 acceptance criteria.
+v2.0 — Roadmap
+Replaced v1's 60-Day MVP outline with a 90-day, 12-week, exit-criteria-driven roadmap in §8.
+v3.0 — StarGrade Detail
+Replaced the Module II skeleton (§4.2) with the full StarGrade requirement set sourced from StarGrade PRD v1.4: two operating modes, 6 Operator gates, 11 sub-milestones aligned to Steps A–K, cross-cutting agents, Talent Investment Report structure, EEOC + NYC LL 144 compliance, and LLM-Builder/Reviewer protocol.
+v3.0 — CR Labs Baseline (REQ-MII-0)
+Added mandatory requirement that the existing CR Labs implementation (~50% complete) is the starting baseline for Module II in the ST3 scaffolding. Engineering deliverable: Week-5 gap-fit assessment with schema diff, IP/license memo, and inherited-debt backlog.
+v3.0 — New Gaps
+Added G-16 (CR Labs integration risk), G-17 (cross-module data contracts), G-18 (NYC LL 144 annual audit operations), G-19 (PDL sourcing vendor lock-in), G-20 (Module II VP pool sizing).
+v3.0 — Gaps Closed
+Added §6.1 noting StarGrade integration closes or advances G-06 (Human-Only Catalog), G-08 (Compliance Scope), G-09 (Onboarding), G-13 (Adversarial Robustness), and G-01 (Compute Cost Ceiling).
+v3.0 — Roadmap
+Phase 2 Weeks 5 and 6 explicitly call out the CR Labs port and the Module II Steps G–K net-new build. Module II E2E acceptance (Gate 0 → Time Base Schedule) is the Week-6 exit criterion.
+v3.0 — Numbering Fix
+Restored canonical 2.0 / 2.1–2.11 milestone taxonomy for Module II so it matches the X.0 / X.X scheme used across the 7 Modules. StarGrade agents and Operator gates moved to dedicated cross-cutting sub-sections (§4.2.4, §4.2.5).
+v4.0 — Coaching Layer (§2.4)
+Added a dedicated Digital Twin Coaching Layer section specifying the CR Labs baseline (REQ-COACH-0), coach production pipeline, calibration suite, coaching modes (View 4, Rogues' Gallery, on-demand, Red Rectangle companion), and Backbone integration.
+v4.0 — Coach Roster (25 minimum)
+Day-90 MVP must ship with ≥25 production Digital Twins covering CEO/President (5), Product (4), Sales (4), CFO (4), CTO (4), CMO (4). Each role category must include lifecycle diversity (Series A, IPO, turnaround). CR Labs 5 coaches count toward the minimum.
+v4.0 — CR Labs Coach Assets
+Codified CR Labs's existing data-ingestion module and 5 production-ready coaches as the mandatory starting baseline; Week-7 deployment-validation report is the gating exit criterion before net-new coach production.
+v4.0 — New Gaps
+Added G-21 (coach likeness / right-of-publicity / IP), G-22 (coach calibration & quality), G-23 (training-source provenance), G-24 (coach language / cultural coverage & accessibility).
+v4.0 — Roadmap
+Phase 2 Week 7 now requires CR Labs ingestion pipeline + 5 baseline coaches deployed and validated. Week 8 delivers the remaining 20 coaches to reach the 25-coach minimum across all six executive-function categories.
+v5.0 — MARC.AI Section (§4.6.6)
+Added a condensed MARC.AI specification inside Module VI — eight departments, 39 specialist agents, orchestration layer, agent chaining and debate, multi-tenant brand layer, web-search agents, push-to-publish, and ST3 Backbone integration. Sourced from the MARC.AI Product Brief (May 2026).
+v5.0 — REQ-MARCAI-0
+Codified Jamie Dunne's MARC.AI v5 HTML prototype as the mandatory starting baseline. Engineering team ports (does not rewrite) the v5 orchestration, agent roster, and debate model onto the ST3 backbone; behavioral parity on ≥20 reference scenarios is the Week-7 gating exit.
+v5.0 — New Gaps
+Added G-25 (MARC.AI prototype-to-production migration), G-26 (multi-tenant brand layer isolation), G-27 (push-to-publish integration safety), G-28 (agent persona drift at scale).
+v5.0 — Roadmap
+Phase 2 Week 7 now includes MARC.AI port onto the ST3 backbone with multi-tenant brand isolation contract tests; the port-validation report is part of the Week-7 exit criteria alongside the CR Labs coach deployment.
+v6.0 — Three-Phase Delivery Plan (§8)
+Replaced the week-by-week roadmap with a strict 30/30/30 three-phase structure. Each phase opens with a 5-day Requirements & Charter cycle (walkthrough, ADRs, risk register, kill criteria, legal review, signed Charter) and closes with a 5-day Acceptance & Sign-Off cycle (internal demo, hard-gate verification, advisory-gate review, Steering Committee Go/No-Go, signed Phase Exit Memo, retro).
+v6.0 — Gating Posture
+Established spine-critical-only hard gates per executive direction: Backbone integrity (propagation, triple-write, MAKER consensus, ledger reconciliation) and zero critical security findings are the only hard-gate items. ADRs, vendor contracts, premortems, DoD, budget, accessibility, pilot pre-onboarding, and documentation are advisory — surfaced at sign-off but do not unilaterally block phase exit.
+v6.0 — Risk Register & Kill Criteria (§8.6)
+Added explicit kill criteria per phase with documented responses, including consensus drift, propagation degradation, CR Labs port viability, MARC.AI parity threshold, coach calibration shortfall, pen-test criticality, and pilot UAT P1 defects.
+v6.0 — Operational Scaffolding (§8.7)
+Added structured premortem cadence, weekly Steering Committee and bi-weekly board updates, vendor standing slots, budget review per phase, knowledge-transfer calendar for CR Labs and Jamie Dunne handoffs, documented rollback plans per phase, independent verification (pen test, code review, red-team, SOC 2, NYC LL 144), and a written Definition of Done per phase signed by CPO + CTO + Compliance Lead.
+v7.0 — Security Sign-Off Authorities (§7.5)
+Named Ron Buesing and Kevin Latch as the two Security Sign-Off Authorities. Defined scope (security requirements, ADRs touching security surfaces, internal/external pen tests, SOC 2, NYC LL 144, adversarial test suites, off-ramp validation), cadence (Day 4 of every Phase Opening Cycle; Day 2 of every Phase Closing Cycle), quorum (both signatures required), independence (not reporting to build org), and escalation path (joint veto = board Red Rectangle).
+v7.0 — Charter and Exit Memo Signers
+Phase Charter and Phase Exit Memo signer list updated across §8.2 and §8.7.7 to include Ron Buesing and Kevin Latch alongside CPO, CTO, Compliance Lead, and pilot founder.
+
+
+
+
+References: 
+
+The E Manual Incentive Business Plan System  (4 views) 2.26.26
+
+The ST3 Flowchart , 7 Modules and Strawman.5.14.26
+
+One million Tasks, 0 errors 
+
+https://x.com/robertodailey1/status/1989099684015874408?s=12&t=r_jNJh_5MYH-gqpRT5K-TA
+	The approach relies on an extreme decomposition of a task into subtasks, each of which can be tackled by focused microagents.
+
+The high level of modularity resulting from the decomposition allows error correction to be applied at each step through an efficient multi-agent voting scheme.
+
+This combination of extreme decomposition and error correction makes scaling possible. Thus, the results suggest that instead of relying on continual improvement of current LLMs,
+
+massively decomposed agentic processes (MDAPs) may provide a way to efficiently solve problems at the level of organizations and societies.
+
+
