@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     dynamo_endpoint_url: str | None = None  # set for dynamodb-local; unset -> real AWS
     aws_access_key_id: str | None = None
     aws_secret_access_key: str | None = None
+    aws_session_token: str | None = None  # required when creds are temporary (SSO/STS)
     bootstrap_resources: bool = True  # create the table on startup if missing
 
     # Council members (real Bedrock models) + the main judge (Opus 4.6).

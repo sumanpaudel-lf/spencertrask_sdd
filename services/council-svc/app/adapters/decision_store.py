@@ -15,6 +15,10 @@ def _resource_kwargs() -> dict[str, Any]:
     if settings.aws_access_key_id and settings.aws_secret_access_key:
         kw["aws_access_key_id"] = settings.aws_access_key_id
         kw["aws_secret_access_key"] = settings.aws_secret_access_key
+        # Temporary (SSO/STS) creds also need the session token, else DynamoDB rejects the
+        # request with UnrecognizedClientException even though the key/secret are valid.
+        if settings.aws_session_token:
+            kw["aws_session_token"] = settings.aws_session_token
     return kw
 
 
